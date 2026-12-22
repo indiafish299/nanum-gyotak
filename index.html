@@ -165,7 +165,7 @@ a.btn{text-decoration:none}a.btn.line{color:inherit}.sheet img,#pics img{object-
   </div>
   <div id="list" tabindex="-1" style="outline:none"></div>
 </main>
-<footer><div class="wrap"><p>화면 시안입니다. 자료 이름, 만든 선생님, 설명은 모두 예시이고 실제 파일은 들어 있지 않습니다.</p></div></footer>
+<footer><div class="wrap"><p>화면 시안입니다. '예시'라고 적힌 자료는 화면을 보여 주려고 지어낸 것이라 실제 파일이 없습니다.</p></div></footer>
 
 <dialog id="det" aria-labelledby="dTitle"></dialog>
 <dialog id="up" aria-labelledby="uTitle"><button class="x" data-close aria-label="닫기"><svg class="i"><use href="#i-x"/></svg></button>
@@ -275,7 +275,7 @@ const D=[
 ['maze','엔트리 미로 탈출',5,'코딩 자료','초등','블록쌤','조건 블록을 배우며 완성하는 미로 게임입니다. 단계별 파일이 있습니다.','엔트리 블록코딩 게임 조건문 소프트웨어','엔트리 계정'],
 ['bit','마이크로비트 온습도계',5,'코딩 자료','중등','납땜쌤','교실 온도와 습도를 재서 기준을 넘으면 표정이 바뀝니다. 회로 그림이 있습니다.','microbit 피지컬 센서 메이커 과학 코딩','마이크로비트, 온습도 센서'],
 ['ai','AI 이미지 분류 활동지',5,'문서와 시트','중등','데이터쌤','사진을 모아 분류 모델을 가르쳐 보고, 틀린 까닭을 토론합니다.','인공지능 머신러닝 데이터 정보 활동지','인터넷 되는 컴퓨터']
-].map(([id,title,use,kind,level,by,desc,tags,need],i)=>({id,title,use,kind,level,by,desc,tags,need,rule:i%5==3?'그대로만 써 주세요':'수정해서 써도 됩니다',art:id,n:i}));
+].map(([id,title,use,kind,level,by,desc,tags,need],i)=>({id,title,use,kind,level,by,desc,tags,need,rule:i%5==3?'그대로만 써 주세요':'수정해서 써도 됩니다',art:id,n:i,demo:true}));
 
 /* 검색: 같은 뜻 말, 초성 */
 const SAME=[['ppt','피피티','파워포인트','슬라이드'],['생기부','학생부','생활기록부','세특'],['자리','좌석'],['뽑기','추첨','랜덤'],['시험','지필','평가'],['ai','인공지능'],['파이썬','python'],['엑셀','시트','스프레드시트'],['앱','웹앱'],['한글','hwp'],['퀴즈','게임','문제'],['코딩','프로그래밍']];
@@ -308,7 +308,7 @@ document.addEventListener('error',e=>{const d=e.target.dataset?.of&&D.find(x=>x.
 const ico=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
 const words=()=>st.q.trim().split(/\s+/).filter(Boolean).map(low);
 const lv=l=>l=='모두'?'모든 학교급':l;
-const card=(d,ws)=>`<li class="card" style="--c:${USES[d.use][1]}"><div class="sheet">${pic(d)}</div><button class="keep" data-keep="${d.id}" aria-pressed="${keep.has(d.id)}" aria-label="${esc(d.title)} 담기">${ico('i-keep')}</button><h3><button class="open" data-open="${d.id}">${lit(d.title,ws)}</button></h3><p>${lit(d.desc,ws)}</p><div class="meta"><b>${ico(KINDS[d.kind][0])}${d.kind}</b><span>${esc(lv(d.level))}</span><span>${esc(d.by)}</span></div></li>`;
+const card=(d,ws)=>`<li class="card" style="--c:${USES[d.use][1]}"><div class="sheet">${pic(d)}</div><button class="keep" data-keep="${d.id}" aria-pressed="${keep.has(d.id)}" aria-label="${esc(d.title)} 담기">${ico('i-keep')}</button><h3><button class="open" data-open="${d.id}">${lit(d.title,ws)}</button></h3><p>${lit(d.desc,ws)}</p><div class="meta"><b>${ico(KINDS[d.kind][0])}${d.kind}</b><span>${esc(lv(d.level))}</span><span>${d.demo?'예시':esc(d.by)}</span></div></li>`;
 
 function draw(){
  const ws=words();
@@ -339,7 +339,7 @@ function openDet(id){const d=D.find(x=>x.id==id);if(!d)return;const web=d.kind==
  $('det').innerHTML=`<button class="x" data-close aria-label="닫기">${ico('i-x')}</button><div class="d" style="--c:${USES[d.use][1]}"><div class="sheet">${pic(d)}</div><div class="dt"><h2 id="dTitle">${esc(d.title)}</h2><p>${esc(d.desc)}</p><dl><dt>종류</dt><dd>${d.kind}</dd><dt>용도</dt><dd>${USES[d.use][0]}</dd><dt>학교급</dt><dd>${esc(lv(d.level))}</dd><dt>필요한 것</dt><dd>${esc(d.need)}</dd><dt>사용 조건</dt><dd>${esc(d.rule)}</dd><dt>만든 사람</dt><dd>${esc(d.by)}</dd></dl><div class="tags" role="group" aria-label="비슷한 자료 찾기">${d.tags.split(' ').filter(Boolean).slice(0,4).map(x=>`<button data-word="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="acts">${d.link?`<a class="btn main" href="${esc(d.link)}" target="_blank" rel="noopener"${d.file?` download="${esc(d.file)}"`:''}>${KINDS[d.kind][1]}</a>${d.repo?`<a class="btn line" href="${esc(d.repo)}" target="_blank" rel="noopener">깃허브에서 보기</a>`:''}`:`<button class="btn main" data-get="${web?'열리는 웹앱이':'내려받을 파일이'}">${KINDS[d.kind][1]}</button>`}<button class="btn line" data-keep="${d.id}" aria-pressed="${keep.has(d.id)}">${keep.has(d.id)?'담았습니다':'담기'}</button></div><p id="say" role="status"></p></div></div>`;
  $('det').showModal()}
 
-$('uses').innerHTML=USES.map(([n,f],i)=>{const g=D.filter(d=>d.use==i);return `<button class="use" data-use="${i}" aria-pressed="false" style="--c:${f}"><span class="fan">${[1,2,0].map(k=>pic(g[k])).join('')}</span><span class="lab">${n}<b></b></span></button>`}).join('');
+$('uses').innerHTML=USES.map(([n,f],i)=>{const g=D.filter(d=>d.use==i);return `<button class="use" data-use="${i}" aria-pressed="false" style="--c:${f}"><span class="fan">${[1,2,0].map(k=>g[k]).filter(Boolean).map(pic).join('')}</span><span class="lab">${n}<b></b></span></button>`}).join('');
 $('words').innerHTML+=['자리 바꾸기','파이썬','생기부','퀴즈','가정통신문','ㅌㅇㅁ'].map(w=>`<button data-word="${w}"${w=='ㅌㅇㅁ'?' aria-label="초성으로 타이머 찾기"':''}>${w=='ㅌㅇㅁ'?'초성 ㅌㅇㅁ':w}</button>`).join('');
 $('type').innerHTML='<option value="">모든 종류</option>'+Object.keys(KINDS).map(k=>`<option>${k}</option>`).join('');
 $('fU').innerHTML=USES.map(([n],i)=>`<option value="${i}">${n}</option>`).join('');$('fK').innerHTML=Object.keys(KINDS).map(k=>`<option>${k}</option>`).join('');
@@ -461,6 +461,8 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({st,open:$('up').open,f:F.map(i=>$(i).value)}));
 const start=d=>{if(d?.st){Object.assign(st,d.st);$('q').value=st.q;$('type').value=st.kind;$('level').value=st.level;d.f?.forEach((x,i)=>$(F[i]).value=x);if(d.open)$('up').showModal()}draw()};
 newAuto();draw();hot?.ready?hot.ready(start):start(hot?.data);
+/* 자동 공개 스크립트가 넣은 진짜 자료 */
+fetch('items.json',{cache:'no-cache'}).then(x=>x.ok?x.json():[]).then(l=>{if(!l.length)return;D.unshift(...l.filter(d=>USES[d.use]&&KINDS[d.kind]).map((d,i)=>({...d,n:i-1e6})));draw()}).catch(()=>{});
 addEventListener('claude:export',e=>e.detail.setRows('#list',D.map(d=>({이름:d.title,용도:USES[d.use][0],종류:d.kind,학교급:d.level,만든사람:d.by,설명:d.desc}))));
 }
 </script>
