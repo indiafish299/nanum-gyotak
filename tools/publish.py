@@ -22,6 +22,7 @@ import hashlib
 import html
 import io
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -34,6 +35,7 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+CONF = Path(os.environ.get('NANUM_CONFIG', Path.home() / '.config/nanum-gyotak'))
 MAX = 50 * 1024 * 1024
 OFFICE = {'pptx', 'docx', 'xlsx', 'hwpx'}
 TEXT = {'txt', 'md', 'csv', 'html', 'htm', 'css', 'js', 'py', 'ino', 'json'}
@@ -457,9 +459,42 @@ def say_seen(seen):
     return ', '.join(f'{k} {v}곳' for k, v in seen.items())
 
 
+def link_ok(u, names):
+    u = str(u or '')
+    if not re.fullmatch(r'https://[A-Za-z0-9.\-]+\.[A-Za-z]{2,}(?::\d+)?(?:[/?#][^\s"\'<>\\]*)?', u) or len(u) > 500:
+        raise Hold('주소가 https로 시작하는 올바른 주소가 아님')
+    if mask(u, names, {}) != u:
+        raise Hold('주소 안에 개인정보처럼 보이는 것이 있음')
+    return u
+
+
+def given_cover(side, names, seen):
+    """올린 사람이 고른 카드 그림. 다른 그림처럼 살피고 가린다."""
+    if not side.get('cover'):
+        return None, ''
+    try:
+        raw = base64.b64decode(str(side['cover']), validate=True)
+    except ValueError:
+        raise Hold('카드 그림을 읽지 못함')
+    return do_image(raw, 'jpg', names, seen), 'jpg'
+
+
+def pull(box):
+    """올리기 버튼으로 들어온 자료를 가져온다. 실패해도 폴더에 있는 자료는 계속 처리한다."""
+    if not (CONF / 'relay.json').exists():
+        return
+    try:
+        r = subprocess.run(['node', str(Path(__file__).with_name('pull.mjs')), str(CONF), str(box)], capture_output=True, text=True, timeout=540)
+        err = r.stderr.strip()
+    except (OSError, subprocess.TimeoutExpired) as e:
+        err = type(e).__name__
+    if err:
+        print(f'{datetime.datetime.now():%Y-%m-%d %H:%M} 접수함: {err[-300:]}', file=sys.stderr)
+
+
 def handle(src, dry):
     ext = src.suffix.lower().lstrip('.')
-    extra = src.with_name(src.name + '.json')
+    extra = src if ext == 'link' else src.with_name(src.name + '.json')
     try:
         side = json.loads(extra.read_text('utf-8')) if extra.exists() else {}
         assert isinstance(side, dict)
@@ -467,22 +502,36 @@ def handle(src, dry):
         raise Hold('함께 둔 정보 파일(.json)을 읽지 못함')
     if src.stat().st_size > MAX:
         raise Hold('50MB를 넘음')
-    names, seen, again = names_in('\n'.join(str(v) for v in side.values())), {}, {}
-    data = clean(src.read_bytes(), ext, names, seen)
-    recheck(clean, data, ext, set(names), again)  # 가린 결과를 처음부터 다시 검사
+    names, seen, again = names_in('\n'.join(str(v) for k, v in side.items() if k != 'cover')), {}, {}
+    link = repo = ''
+    if ext == 'link':  # 파일 없이 주소만 올린 자료
+        data, link = b'', link_ok(side.get('link'), names)
+        repo = str(side.get('repo') or '')
+        if repo and not re.fullmatch(r'https://github\.com/[\w.\-]+/[\w.\-]+', repo):
+            raise Hold('깃허브 주소가 올바르지 않음')
+    else:
+        data = clean(src.read_bytes(), ext, names, seen)
+    img, e = given_cover(side, names, seen)
+    if not link:
+        recheck(clean, data, ext, set(names), again)  # 가린 결과를 처음부터 다시 검사
     if again:
         raise Hold(f'가린 뒤에도 남은 것이 있음({say_seen(again)})')
     it = card(src, data, ext, side, names, seen)
     if dry:
         return it, seen, []
     fid = f'{datetime.date.today():%y%m%d}-{uuid.uuid4().hex[:8]}'
-    f = REPO / 'files' / f'{fid}.{ext}'
-    f.parent.mkdir(exist_ok=True)
-    f.write_bytes(data)
-    made, it = [f], {'id': fid, **it, 'link': f'files/{fid}.{ext}'}
-    if it['kind'] != '웹앱':
-        it['file'] = re.sub(r'[\\/:*?"<>|]', ' ', it['title']) + '.' + ext
-    img, e = first_picture(data, ext)
+    made, it = [], {'id': fid, **it, 'link': link or f'files/{fid}.{ext}'}
+    if repo:
+        it['repo'] = repo
+    if not link:
+        f = REPO / 'files' / f'{fid}.{ext}'
+        f.parent.mkdir(exist_ok=True)
+        f.write_bytes(data)
+        made.append(f)
+        if it['kind'] != '웹앱':
+            it['file'] = re.sub(r'[\\/:*?"<>|]', ' ', it['title']) + '.' + ext
+        if not img and not side.get('nocover'):
+            img, e = first_picture(data, ext)
     if img:
         c = REPO / 'covers' / f'{fid}.{e}'
         c.parent.mkdir(exist_ok=True)
@@ -508,6 +557,7 @@ def main():
             sys.exit('저장소에 정리되지 않은 변경이 있어 멈춥니다.')
         git('pull', '--rebase', '-q')
         git('push', '-q')  # 지난번에 못 올린 것이 있으면 마저 올린다
+        pull(box)
     todo = [p for p in sorted(box.iterdir()) if p.is_file() and not p.is_symlink() and not p.name.startswith(('.', '~$')) and p.name != '기록.txt'
             and not (p.suffix == '.json' and p.with_suffix('').exists()) and (a.now or time.time() - p.stat().st_mtime > 30)]
     if not todo:

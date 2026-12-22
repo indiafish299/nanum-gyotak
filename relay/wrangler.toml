@@ -1,0 +1,19 @@
+name = "nanum-gyotak-relay"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+ORIGINS = "https://indiafish299.github.io"
+
+[[kv_namespaces]]
+binding = "BOX"
+id = "0159af807969478ab7f3e8a5ce570438"
+
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "7301"
+  [ratelimits.simple]
+  limit = 20
+  period = 60

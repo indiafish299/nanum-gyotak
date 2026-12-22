@@ -106,7 +106,7 @@ dl{display:grid;grid-template-columns:6em 1fr;gap:6px 12px;margin:0 0 20px;font-
 .tags{display:flex;flex-wrap:wrap;gap:0 4px;margin:0 0 14px -8px}.tags button{min-height:44px;border:0;background:none;padding:4px 8px;color:var(--act);text-decoration:underline;text-underline-offset:4px}
 #say{margin:12px 0 0;min-height:1.5em;font-size:15px;font-weight:500}
 #up{width:min(680px,calc(100vw - 24px))}
-#up form{padding:30px 28px 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#up form[hidden]{display:none}#sent{padding:30px 28px 28px}#sent p{margin:12px 0;line-height:1.7}#sent .acts{margin-top:20px}#up form{padding:30px 28px 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #up h2,#up .full{grid-column:1/-1}#up h2{margin-bottom:0}
 label.f:not([hidden]){display:grid;gap:5px;font-weight:600;align-content:start}label.f small{font-weight:400;font-size:14px;color:var(--soft)}
 .f input,.f textarea,.f select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:6px;background:var(--field);padding:9px 12px;font-weight:400}
@@ -165,7 +165,7 @@ a.btn{text-decoration:none}a.btn.line{color:inherit}.sheet img,#pics img{object-
   </div>
   <div id="list" tabindex="-1" style="outline:none"></div>
 </main>
-<footer><div class="wrap"><p>화면 시안입니다. '예시'라고 적힌 자료는 화면을 보여 주려고 지어낸 것이라 실제 파일이 없습니다.</p></div></footer>
+<footer><div class="wrap"><p>'예시'라고 적힌 자료는 화면을 보여 주려고 지어낸 것이라 실제 파일이 없습니다.</p></div></footer>
 
 <dialog id="det" aria-labelledby="dTitle"></dialog>
 <dialog id="up" aria-labelledby="uTitle"><button class="x" data-close aria-label="닫기"><svg class="i"><use href="#i-x"/></svg></button>
@@ -174,7 +174,7 @@ a.btn{text-decoration:none}a.btn.line{color:inherit}.sheet img,#pics img{object-
   <div class="full drop" id="drop">
     <label class="f" for="fW">깃허브 주소나 웹앱 주소를 붙여넣으세요
       <span class="row"><input id="fW" type="url" inputmode="url" autocomplete="off" placeholder="https://github.com/아이디/저장소"><button type="button" class="btn dark" id="go">불러오기</button></span></label>
-    <div class="or"><label class="btn line pickf" for="fF"><input id="fF" type="file" class="sr">파일 고르기</label><span>PPT, 문서, 프로그램 파일은 여기로 끌어다 놓아도 됩니다</span></div>
+    <div class="or"><label class="btn line pickf" for="fF"><input id="fF" type="file" class="sr">파일 고르기</label><span>PPT, 문서, 그림, 코드 파일은 여기로 끌어다 놓아도 됩니다. 20MB까지 됩니다</span></div>
     <p id="got" role="status"></p><span class="err" id="eW"></span>
     <button type="button" class="btn bare" id="demo">예시 주소로 해 보기</button>
   </div>
@@ -189,9 +189,12 @@ a.btn{text-decoration:none}a.btn.line{color:inherit}.sheet img,#pics img{object-
   <label class="f" for="fG">검색어<input id="fG" maxlength="80" placeholder="쉼표로 나눠 적기"></label>
   <label class="f" for="fR">사용 조건<select id="fR"><option>수정해서 써도 됩니다</option><option>그대로만 써 주세요</option><option>쓰기 전에 만든 사람에게 물어봐 주세요</option></select></label>
   <div class="full"><label class="ck" for="fP"><input id="fP" type="checkbox"><span>학생 이름, 사진, 연락처가 들어 있지 않은지 확인했습니다</span></label><span class="err" id="eP"></span></div>
-  <div class="full acts"><button class="btn main">갤러리에 올리기</button><button type="button" class="btn line" data-close>취소</button></div>
-  <small class="full" style="color:var(--soft);font-size:14px">시안에서는 이 화면에만 잠시 나타나고, 새로고침하면 사라집니다.</small>
-</form></dialog>
+  <label class="f full" for="fC">올리기 암호<input id="fC" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"><span class="err" id="eC"></span></label>
+  <span class="err full" id="eS" role="alert"></span>
+  <div class="full acts"><button class="btn main" id="send">갤러리에 올리기</button><button type="button" class="btn line" data-close>취소</button></div>
+  <small class="full" style="color:var(--soft);font-size:14px">파일은 잠긴 채로 전달되고, 전화번호나 이름 같은 개인정보를 자동으로 가린 뒤 공개됩니다.</small>
+</form>
+<div id="sent" hidden tabindex="-1" style="outline:none"><h2>접수했습니다</h2><p>개인정보 자동 검사를 통과하면 갤러리에 나타납니다. 보통 15분쯤 걸리고, 검사하는 컴퓨터가 꺼져 있으면 켜진 뒤에 처리됩니다.</p><p>자동으로 확인하기 어려운 자료는 바로 공개되지 않고 운영자가 살펴봅니다.</p><div class="acts"><button class="btn main" data-close>확인</button></div></div></dialog>
 <div id="toast" role="status"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -402,20 +405,22 @@ $('demo').addEventListener('click',()=>{run++;$('drop').classList.remove('busy')
  const im='data:image/svg+xml,'+encodeURIComponent(svg(bg('#0f5c4d')+t(160,60,'정답을 외쳐라!',30,W)+m(4,i=>r(30+(i%2)*134,84+(i/2|0)*50,126,42,[R,B,Y,'#9b5de5'][i],8)+t(93+(i%2)*134,112+(i/2|0)*50,['세종대왕','장영실','정약용','이순신'][i],17,i==2?K:W))).replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"'));
  fill({title:'정답을 외쳐라',desc:'모둠이 함께 푸는 실시간 퀴즈입니다. 문제는 구글 시트에서 불러옵니다.',kind:'웹앱',use:1,level:'초등',by:'example-teacher',tags:'퀴즈, 모둠, 역사',imgs:[im],link:'',site:'x',repo:'',lic:'MIT'},'예시 저장소로 채웠습니다.')});
 
-/* 파일: PPT는 안에 든 미리보기나 첫 그림을 꺼낸다 */
+/* 파일: PPT는 안에 든 첫 그림을 꺼낸다 */
 let zip;const lib=()=>zip||=new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';x.onload=()=>ok(JSZip);x.onerror=()=>{zip=null;no()};document.head.append(x)});
 const dataUrl=b=>new Promise(ok=>{const x=new FileReader();x.onload=()=>ok(x.result);x.onerror=()=>ok('');x.readAsDataURL(b)});
 async function readOffice(f){const z=await (await lib()).loadAsync(f),o={imgs:[]},xml=async n=>{const e=z.file(n);return e?new DOMParser().parseFromString(await e.async('string'),'application/xml'):null};
  const one=async n=>{const e=z.file(n),x=n.split('.').pop().toLowerCase();if(!e||!/^(png|jpe?g|gif|webp)$/.test(x))return;const u=await good(await dataUrl(new Blob([await e.async('arraybuffer')],{type:'image/'+(x=='jpg'?'jpeg':x)})));if(u&&!o.imgs.includes(u))o.imgs.push(u)};
- await one('docProps/thumbnail.jpeg');await one('docProps/thumbnail.png');await one('Preview/PrvImage.png');
+ 
  for(const k of [1,2,3]){const x=await xml(`ppt/slides/slide${k}.xml`);if(!x)break;if(k==1){const ps=[...x.getElementsByTagName('a:p')].map(q=>[...q.getElementsByTagName('a:t')].map(y=>y.textContent).join('')).filter(y=>y.trim());o.title=ps[0];o.desc=ps.slice(1,3).join(' ')}
   const rel=await xml(`ppt/slides/_rels/slide${k}.xml.rels`);for(const e of rel?.getElementsByTagName('Relationship')||[]){const g=e.getAttribute('Target')||'';if(g.startsWith('../media/')&&o.imgs.length<3)await one('ppt/media/'+g.slice(9))}}
  return o}
-async function takeFile(f){if(!f)return;const me=++run,ex=(f.name.match(/\.(\w+)$/)||[])[1]?.toLowerCase()||'',base=f.name.replace(/\.\w+$/,'').replace(/[_-]+/g,' ');$('fW').value='';$('eW').textContent='';$('got').textContent='파일을 살펴보는 중입니다.';
+const EXT=/^(pptx|docx|xlsx|hwpx|pdf|png|jpe?g|txt|md|csv|html?|css|js|py|ino|json)$/,MAXF=20*1024*1024;
+const refuse=(x,n)=>n>MAXF?'파일이 20MB를 넘습니다. 그림 크기를 줄이거나 나눠서 올려 주세요.':EXT.test(x)?'':({hwp:'hwp 파일은 자동 검사를 할 수 없습니다. 한글에서 hwpx로 저장해 올려 주세요.',ppt:'옛 PPT 파일은 자동 검사를 할 수 없습니다. pptx로 저장해 올려 주세요.',zip:'압축 파일은 풀어서 하나씩 올려 주세요.'}[x]||(/^(exe|msi|dmg)$/.test(x)?'프로그램 파일은 바로 받을 수 없습니다. 깃허브 주소로 올려 주세요.':'이 종류의 파일은 받을 수 없습니다. PPT, 문서, PDF, 그림(PNG, JPG), 코드 파일을 올려 주세요.'));
+async function takeFile(f){if(!f)return;const ex=(f.name.match(/\.(\w+)$/)||[])[1]?.toLowerCase()||'',no=refuse(ex,f.size);$('fF').value='';if(no){$('eW').textContent=no;return}const me=++run,base=f.name.replace(/\.\w+$/,'').replace(/[_-]+/g,' ');$('fW').value='';$('eW').textContent='';$('got').textContent='파일을 살펴보는 중입니다.';
  const kind=/^pptx?$/.test(ex)?'PPT':/^(exe|msi|dmg)$/.test(ex)?'프로그램':/^html?$/.test(ex)?'웹앱':/^(hwpx?|docx?|xlsx?|pdf|csv)$/.test(ex)?'문서와 시트':/^(png|jpe?g|webp)$/.test(ex)?'문서와 시트':'코딩 자료';
  let o={imgs:[]};try{if(/^(pptx|docx|xlsx|hwpx)$/.test(ex)&&f.size<8e7)o=await readOffice(f);else if(/^(png|jpe?g|webp)$/.test(ex))o.imgs=[await dataUrl(f)];else if(/^html?$/.test(ex)){const d=new DOMParser().parseFromString(await f.text(),'text/html');o.title=d.title;o.desc=d.querySelector('meta[name=description]')?.content}}catch{}
  if(me!=run)return;const all=[base,o.title,o.desc].join(' ');
- fill({title:o.title&&o.title.length<=40?o.title:base,desc:o.desc,kind,use:guessUse(all),level:guessLv(all),imgs:o.imgs,link:self.claude?'':URL.createObjectURL(f),file:f.name},`${f.name} 파일을 읽었습니다.`);auto.file=f.name}
+ fill({title:o.title&&o.title.length<=40?o.title:base,desc:o.desc,kind,use:guessUse(all),level:guessLv(all),imgs:o.imgs,file:f.name},`${f.name} 파일을 읽었습니다.`);auto.blob=f;auto.ext=ex}
 $('fF').addEventListener('change',e=>takeFile(e.target.files[0]));
 $('fI').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const u=await dataUrl(f);if(u){pics.unshift(u);pics.length=Math.min(pics.length,3);sel=0;drawPics()}});
 for(const [n,on] of [['dragenter',1],['dragover',1],['dragleave',0],['drop',0]])$('up').addEventListener(n,e=>{e.preventDefault();$('drop').classList.toggle('over',!!on);if(n=='drop')takeFile(e.dataTransfer.files[0])});
@@ -427,7 +432,7 @@ $('type').addEventListener('change',e=>{st.kind=e.target.value;draw()});
 $('level').addEventListener('change',e=>{st.level=e.target.value;draw()});
 $('bundle').addEventListener('click',()=>{st.bundle=!st.bundle;draw()});
 $('keepBtn').addEventListener('click',()=>{st.kept=!st.kept;st.use=-1;draw()});
-$('upBtn').addEventListener('click',()=>$('up').showModal());
+$('upBtn').addEventListener('click',()=>{$('sent').hidden=true;$('form').hidden=false;$('up').showModal()});
 document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();reset();scrollTo(0,0)});
 document.addEventListener('keydown',e=>{if(e.key=='/'&&!e.target.closest('input,textarea,select,dialog')){e.preventDefault();$('q').focus()}});
 document.addEventListener('click',e=>{
@@ -440,20 +445,38 @@ document.addEventListener('click',e=>{
   const inD=b.closest('dialog');draw();if(inD){b.setAttribute('aria-pressed',on);b.textContent=on?'담았습니다':'담기'}else{document.querySelector(`#list [data-keep="${id}"]`)?.focus();toast(on?'담았습니다':'담은 자료에서 뺐습니다')}}
  else if(a.open)openDet(a.open);
  else if(a.pic){sel=+a.pic;drawPics();$('pics').children[sel].focus()}
- else if(a.get)$('say').textContent=`시안이라 ${a.get} 아직 없습니다.`;
+ else if(a.get)$('say').textContent=`예시라 ${a.get} 아직 없습니다.`;
  else if(a.do=='alluse'){st.use=-1;draw()}
  else if(a.do=='reset')reset();
 });
 $('form').addEventListener('submit',async e=>{e.preventDefault();
- const v=i=>$(i).value.trim();const bad=[['fW','eW',!v('fW')&&!auto.file,'주소를 붙여넣거나 파일을 골라 주세요.'],['fT','eT',!v('fT'),'자료 이름을 적어 주세요.'],['fD','eD',!v('fD'),'어디에 쓰는 자료인지 한 줄로 적어 주세요.'],['fP','eP',!$('fP').checked,'학생 개인정보가 없는지 확인한 뒤 표시해 주세요.']];
+ const v=i=>$(i).value.trim();const bad=[['fW','eW',!v('fW')&&!auto.file,'주소를 붙여넣거나 파일을 골라 주세요.'],['fT','eT',!v('fT'),'자료 이름을 적어 주세요.'],['fD','eD',!v('fD'),'어디에 쓰는 자료인지 한 줄로 적어 주세요.'],['fP','eP',!$('fP').checked,'학생 개인정보가 없는지 확인한 뒤 표시해 주세요.'],['fC','eC',!v('fC'),'선생님들께 알려 드린 올리기 암호를 적어 주세요.']];
  let first;for(const [f,m2,no,msg] of bad){$(m2).textContent=no?msg:'';$(f).setAttribute('aria-invalid',no);$(f).setAttribute('aria-describedby',m2);if(no&&!first)first=$(f)}
  if(first){first.focus();return}
- const img=pics[sel]||'';
- if(v('fW')&&!auto.link&&!auto.file&&!parseRepo(v('fW')))auto.link=https(v('fW'));
- if(v('fW')&&!auto.link&&!auto.repo&&parseRepo(v('fW'))&&!/example-teacher/.test(v('fW'))){auto.repo='https://github.com/'+parseRepo(v('fW')).join('/');auto.link=auto.repo}
- const kind=v('fK'),id='new'+Date.now();
- D.unshift({id,title:v('fT'),use:+v('fU'),kind,level:v('fL'),by:v('fA')||'이름 없음',desc:v('fD'),tags:v('fG').replace(/\s*,\s*/g,' '),need:auto.need||(kind=='웹앱'?'인터넷 되는 기기':'적지 않음'),rule:v('fR'),art:'',img,link:auto.link,repo:auto.repo,file:auto.file,n:-D.length});
- $('form').reset();newAuto();$('up').close();reset();st.use=D[0].use;draw();toast('갤러리에 올렸습니다');document.querySelector(`[data-open="${id}"]`)?.focus()});
+ if(!auto.blob&&v('fW')){const rp=parseRepo(v('fW'));if(rp&&/^example-teacher$/i.test(rp[0])){$('eW').textContent='예시 주소입니다. 올릴 자료의 주소를 넣어 주세요.';$('fW').focus();return}
+  if(!auto.link){if(rp)auto.repo='https://github.com/'+rp.join('/');auto.link=rp?auto.repo:https(/^https?:/.test(v('fW'))?v('fW'):'https://'+v('fW'))}
+  if(!auto.link){$('eW').textContent='https://로 시작하는 주소를 넣어 주세요.';$('fW').focus();return}}
+ const b=$('send'),kind=v('fK');if(b.disabled)return;b.disabled=true;b.textContent='보내는 중입니다';$('eS').textContent='';
+ try{const cv=pics[sel]?await shrink(pics[sel]):'';
+  await deliver({title:v('fT'),desc:v('fD'),use:USES[+v('fU')][0],kind,level:v('fL'),by:v('fA'),tags:v('fG'),rule:v('fR'),need:auto.need||(kind=='웹앱'?'인터넷 되는 기기':'적지 않음'),cover:cv,nocover:!pics[sel],...(auto.blob?{ext:auto.ext}:{link:auto.link,repo:auto.repo})},auto.blob,v('fC'));
+  const code=v('fC');$('form').reset();newAuto();$('fC').value=code;$('form').hidden=true;$('sent').hidden=false;$('sent').focus()}
+ catch(e){const m=e instanceof Say?e.message:'보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.';if(e.code){$('eC').textContent=m;$('fC').focus()}else $('eS').textContent=m}
+ finally{b.disabled=false;b.textContent='갤러리에 올리기'}});
+
+/* ===== 보내기: 맥에 있는 열쇠로만 풀리게 잠가서 접수함에 넣는다 ===== */
+const RELAY='https://nanum-gyotak-relay.indiafish299.workers.dev',PUB='MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAwKZyL9jH9ra0bJyT5ubwsZrInfm6lE+UwHQk6fWXezjwzu/1bRfYjEu0fBNzAt8U7ZVsBK5voNW49oNsqzjh8mWJNs8RjfsnqVhO/lktd0+J5BpQmWwxlUssKkBKL7SieTjIuf6ZtHQgfoGnTQj+8l+zNzTMPbc3CS0v2hRVIF0yBybr3X7SKbujAbxAbDY+ZN2fzACtuCAPaKgbtYcME7k2e+QruCy7ZEN1TCq3P8m1ejd2hlErFoAgvGULfcgccUDgufQfybkH9oM1yIS9F0N6PFdjeLuKLqadzhj+AAYcsVwUUa66c8snYfRmAPYx3mobdnp8dbgKmNYZJ8kWgLOXxEs2bErgYp1Wd446HWNTcVOBC+cejnshIHGpogKcXDrg0WF1spiQgne1REpU8+KR1GIQILkidcqLHBZPCAUDxyumkrhQvjuHBdFBHPkebNqZXzzQkS62bqOzWqqr+lobBYWfx1ALvaw25OT/+UTRuYKSDJOSlvpAwS2VqtmbAgMBAAE=';
+const shrink=u=>new Promise(ok=>{const i=new Image();if(/^https:/.test(u))i.crossOrigin='anonymous';const z=setTimeout(()=>ok(''),8000);i.onerror=()=>{clearTimeout(z);ok('')};
+ i.onload=()=>{clearTimeout(z);try{const k=Math.min(1,1280/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.86).split(',')[1])}catch{ok('')}};i.src=u});
+async function deliver(meta,blob,code){
+ const S=crypto.subtle,m=new TextEncoder().encode(JSON.stringify(meta)),f=blob?new Uint8Array(await blob.arrayBuffer()):new Uint8Array();
+ const x=new Uint8Array(4+m.length+f.length);new DataView(x.buffer).setUint32(0,m.length);x.set(m,4);x.set(f,4+m.length);
+ const pub=await S.importKey('spki',Uint8Array.from(atob(PUB),c=>c.charCodeAt(0)),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const k=await S.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
+ const body=new Blob([await S.encrypt('RSA-OAEP',pub,await S.exportKey('raw',k)),iv,await S.encrypt({name:'AES-GCM',iv},k,x)]);
+ if(!/^[\x21-\x7e]+$/.test(code))throw Object.assign(new Say('올리기 암호가 맞지 않습니다.'),{code:1});
+ let r;try{r=await fetch(RELAY+'/up',{method:'POST',headers:{'x-code':code,'content-type':'application/octet-stream'},body})}catch{throw new Say(self.claude?'이 미리보기에서는 보낼 수 없습니다. 공개 사이트에서 올려 주세요.':'보내지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.')}
+ if(r.status==401)throw Object.assign(new Say('올리기 암호가 맞지 않습니다.'),{code:1});
+ if(!r.ok)throw new Say({413:'파일이 너무 큽니다. 20MB보다 작게 줄여 주세요.',429:'잠시 뒤에 다시 눌러 주세요. 짧은 시간에 여러 번 보냈습니다.',507:'접수함이 가득 찼습니다. 내일 다시 올려 주세요.'}[r.status]||'접수함이 응답하지 않습니다. 잠시 뒤 다시 눌러 주세요.')}
 
 /* 새 판이 올라와도 보던 상태와 적던 글을 지킨다 */
 const F=['fT','fU','fK','fD','fL','fA','fG','fR','fW'];
