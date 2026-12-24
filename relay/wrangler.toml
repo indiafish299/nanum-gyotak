@@ -6,6 +6,7 @@ preview_urls = false
 
 [vars]
 ORIGINS = "https://indiafish299.github.io"
+ITEMS = "https://indiafish299.github.io/nanum-gyotak/items.json"
 
 [[kv_namespaces]]
 binding = "BOX"
@@ -16,4 +17,24 @@ name = "LIMIT"
 namespace_id = "7301"
   [ratelimits.simple]
   limit = 20
+  period = 60
+
+# 추천 저장소. 표는 schema.sql로 만든다
+[[d1_databases]]
+binding = "VOTES"
+database_name = "nanum-gyotak-votes"
+database_id = "a78c7cd9-ba5c-4444-a1f7-24b353e293c9"
+
+[[ratelimits]]
+name = "VOTE_LIMIT"
+namespace_id = "7302"
+  [ratelimits.simple]
+  limit = 60
+  period = 60
+
+[[ratelimits]]
+name = "MCP_LIMIT"
+namespace_id = "7303"
+  [ratelimits.simple]
+  limit = 300
   period = 60
