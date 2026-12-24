@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수레 충돌</title>
+<style>
+/*
+Copyright (c) 2021 Kil Hyung-jin, with Reserved Font Name Pretendard.
+https://github.com/orioncactus/pretendard
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+/* [0] */
+
+
+/* [1] */
+
+
+/* [2] */
+
+
+/* [3] */
+
+
+/* [4] */
+
+
+/* [5] */
+
+
+/* [6] */
+
+
+/* [7] */
+
+
+/* [8] */
+
+
+/* [9] */
+
+
+/* [10] */
+
+
+/* [11] */
+
+
+/* [12] */
+
+
+/* [13] */
+
+
+/* [14] */
+
+
+/* [15] */
+
+
+/* [16] */
+
+
+/* [17] */
+
+
+/* [18] */
+
+
+/* [19] */
+
+
+/* [20] */
+
+
+/* [21] */
+
+
+/* [22] */
+
+
+/* [23] */
+
+
+/* [24] */
+
+
+/* [25] */
+
+
+/* [26] */
+
+
+/* [27] */
+
+
+/* [28] */
+
+
+/* [29] */
+
+
+/* [30] */
+
+
+/* [31] */
+
+
+/* [32] */
+
+
+/* [33] */
+
+
+/* [34] */
+
+
+/* [35] */
+
+
+/* [36] */
+
+
+/* [37] */
+
+
+/* [38] */
+
+
+/* [39] */
+
+
+/* [40] */
+
+
+/* [41] */
+
+
+/* [42] */
+
+
+/* [43] */
+
+
+/* [44] */
+
+
+/* [45] */
+
+
+/* [46] */
+
+
+/* [47] */
+
+
+/* [48] */
+
+
+/* [49] */
+
+
+/* [50] */
+
+
+/* [51] */
+
+
+/* [52] */
+
+
+/* [53] */
+
+
+/* [54] */
+
+
+/* [55] */
+
+
+/* [56] */
+
+
+/* [57] */
+
+
+/* [58] */
+
+
+/* [59] */
+
+
+/* [60] */
+
+
+/* [61] */
+
+
+/* [62] */
+
+
+/* [63] */
+
+
+/* [64] */
+
+
+/* [65] */
+
+
+/* [66] */
+
+
+/* [67] */
+
+
+/* [68] */
+
+
+/* [69] */
+
+
+/* [70] */
+
+
+/* [71] */
+
+
+/* [72] */
+
+
+/* [73] */
+
+
+/* [74] */
+
+
+/* [75] */
+
+
+/* [76] */
+
+
+/* [77] */
+
+
+/* [78] */
+
+
+/* [79] */
+
+
+/* [80] */
+
+
+/* [81] */
+
+
+/* [82] */
+
+
+/* [83] */
+
+
+/* [84] */
+
+
+/* [85] */
+
+
+/* [86] */
+
+
+/* [87] */
+
+
+/* [88] */
+
+
+/* [89] */
+
+
+/* [90] */
+
+
+/* [91] */
+
+
+</style>
+<style>
+:root {
+  --바탕: #faf9f5;
+  --종이: #fff;
+  --크림: #f6f3ec;
+  --점토: #a74629;
+  --연한점토: #fbeee7;
+  --글: #1f1e1d;
+  --보조: #625c51;
+  --선: #e2ddd2;
+  --입력선: #a69c8b;
+  --남색: #1f2a44;
+  --비교선: #285f82;
+  --반경: 10px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--바탕);
+  color: var(--글);
+  font: 15px/1.5 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  word-break: keep-all;
+}
+.실험실 { max-width: 1360px; margin: auto; padding: 16px 20px 24px; }
+.머리 { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--점토); margin-bottom: 14px; }
+h1 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.045em; line-height: 1.2; margin: 0; }
+h2 { font-size: 17px; margin: 0 0 6px; }
+p { margin: 0; }
+.부제 { margin-top: 4px; color: var(--보조); }
+.본문 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .38fr); gap: 14px; align-items: start; }
+.관찰 { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(212px, 1fr); gap: 10px; align-items: stretch; }
+.장면틀 { background: var(--남색); border-radius: var(--반경); overflow: hidden; margin: 0; display: flex; flex-direction: column; }
+.장면 { display: block; width: 100%; height: clamp(210px, 33vh, 320px); flex: 1 0 auto; }
+.장면틀 figcaption { color: white; padding: 9px 12px; font-size: 13px; border-top: 1px solid #51617d; }
+.그래프들 { display: grid; gap: 8px; min-width: 0; }
+.그래프 { margin: 0; border: 1px solid var(--선); border-radius: var(--반경); background: var(--종이); padding: 5px 8px; }
+.그래프 figcaption { font-size: 13px; font-weight: 700; }
+.그래프 canvas { display: block; width: 100%; height: clamp(106px, 17vh, 144px); }
+.카드 { border: 1px solid var(--선); border-radius: var(--반경); background: var(--종이); padding: 13px; min-width: 0; }
+.단계, .단추들 { display: flex; gap: 6px; flex-wrap: wrap; }
+button, select {
+  min-height: 44px; font: inherit; color: inherit; background: var(--종이);
+  border: 1px solid var(--입력선); border-radius: 7px; padding: 6px 12px;
+}
+button { cursor: pointer; font-weight: 650; }
+button:hover { background: var(--크림); }
+button[aria-pressed="true"] { background: var(--연한점토); color: var(--점토); border-color: var(--점토); }
+button.주단추 { background: var(--점토); color: white; border-color: var(--점토); }
+button:disabled { opacity: .65; cursor: default; }
+:focus-visible { outline: 3px solid var(--비교선); outline-offset: 2px; }
+.조작 { display: grid; gap: 9px; }
+.조작 label { display: block; font-weight: 650; }
+select { width: 100%; margin-top: 3px; }
+input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--점토); display: block; }
+.질문 { background: var(--크림); padding: 8px 10px; border-left: 3px solid var(--점토); }
+.비교 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.비교 div { background: var(--크림); border-radius: 7px; padding: 7px 9px; }
+.비교 dt { font-size: 13px; font-weight: 700; color: var(--보조); }
+.비교 dd { margin: 3px 0 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.계기 { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-variant-numeric: tabular-nums; }
+.계기 div { display: flex; gap: 5px; }
+.계기 dt { color: var(--보조); }
+.계기 dd { margin: 0; font-weight: 700; }
+.아래 { margin-top: 12px; border-top: 1px solid var(--선); padding-top: 8px; }
+details + details { margin-top: 4px; }
+summary { cursor: pointer; width: fit-content; padding: 4px 0; font-weight: 700; }
+details p, details ul { margin: 5px 0; }
+.가정 { font-size: 13px; color: var(--보조); margin-top: 7px; }
+@media (max-width: 900px) {
+  .관찰 { grid-template-columns: 1fr; }
+  .장면 { height: 180px; flex: auto; }
+  .그래프들 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .실험실 { padding: 12px; }
+  .머리 { align-items: start; flex-direction: column; }
+  .본문 { grid-template-columns: 1fr; }
+}
+@media (max-height: 650px) and (min-width: 641px) {
+  .실험실 { padding-top: 10px; padding-bottom: 12px; }
+  .머리 { padding-bottom: 8px; margin-bottom: 10px; }
+  .조작 { gap: 6px; }
+  .카드 { padding: 10px; }
+  .질문 { padding-block: 6px; }
+  .비교 div { padding-block: 5px; }
+  .아래 { margin-top: 8px; padding-top: 5px; }
+  .가정 { margin-top: 4px; }
+}
+
+</style>
+<style>
+.충돌실험실 .관찰 { grid-template-columns: minmax(0, 1fr); }
+.충돌실험실 .장면 { height: clamp(184px, 35vh, 290px); }
+.충돌실험실 .그래프들 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.충돌실험실 .그래프 canvas { height: 154px; }
+.충돌실험실 .그래프 small { font-size: 11px; font-weight: 500; color: var(--보조); }
+.수레조작 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.수레조작 fieldset { min-width: 0; margin: 0; padding: 3px 8px 0; border: 1px solid var(--선); border-radius: 7px; }
+.수레조작 legend { padding-inline: 3px; font-weight: 700; }
+.수레조작 output, label[for="반발"] output { float: right; font-variant-numeric: tabular-nums; }
+.조작도움 { font-size: 13px; color: var(--보조); }
+.조작도움:empty { display: none; }
+@media (max-width: 760px) {
+  .충돌실험실 .그래프들 { grid-template-columns: minmax(0, 1fr); }
+}
+
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></head>
+<body>
+<main class="실험실 충돌실험실">
+  <header class="머리">
+    <div>
+      <h1>수레 충돌</h1>
+      <p class="부제">두 수레가 만나기 전과 후의 운동량과 운동 에너지를 비교해 보세요.</p>
+    </div>
+    <nav class="단계" aria-label="실험 단계">
+      <button type="button" aria-pressed="true">운동량 합</button>
+      <button type="button" aria-pressed="false">반발과 운동 에너지</button>
+    </nav>
+  </header>
+  <div class="본문">
+    <section class="관찰" aria-label="충돌 장면과 충돌 전후 막대 그래프">
+      <figure class="장면틀">
+        <canvas id="장면" class="장면" role="img" aria-label="수평 레일 위 수레 A와 B의 위치, 잔상 및 방향별 속도"></canvas>
+        <figcaption id="장면설명"></figcaption>
+      </figure>
+      <div class="그래프들">
+        <figure class="그래프">
+          <figcaption>운동량 <small>윤곽은 전 · 채움은 후</small></figcaption>
+          <canvas id="운동량" role="img" aria-label="수레별 운동량과 두 수레의 합"></canvas>
+        </figure>
+        <figure class="그래프">
+          <figcaption>운동 에너지 <small>윤곽은 전 · 채움은 후</small></figcaption>
+          <canvas id="에너지" role="img" aria-label="수레별 운동 에너지와 두 수레의 합"></canvas>
+        </figure>
+      </div>
+    </section>
+    <section class="카드 조작" aria-label="실험 조작">
+      <p id="질문" class="질문"></p>
+      <div class="수레조작">
+        <fieldset>
+          <legend>● 수레 A</legend>
+          <label for="질량A">질량 <output id="질량A표시"></output></label>
+          <input type="range" id="질량A">
+          <label for="속도A">속도 <output id="속도A표시"></output></label>
+          <input type="range" id="속도A">
+        </fieldset>
+        <fieldset>
+          <legend>■ 수레 B</legend>
+          <label for="질량B">질량 <output id="질량B표시"></output></label>
+          <input type="range" id="질량B">
+          <label for="속도B">속도 <output id="속도B표시"></output></label>
+          <input type="range" id="속도B">
+        </fieldset>
+      </div>
+      <div>
+        <label for="반발">반발 계수 <output id="반발표시"></output></label>
+        <input type="range" id="반발">
+      </div>
+      <p class="조작도움">음수 속도는 왼쪽이에요. 반발 계수가 클수록 더 잘 튕겨요.</p>
+      <form id="실행폼" class="조작">
+        <label for="예측">예측을 골라 보세요
+          <select id="예측" required></select>
+        </label>
+        <div class="단추들">
+          <button id="실행" type="submit" class="주단추">실험 시작</button>
+          <button id="초기화" type="button">다시 준비</button>
+        </div>
+      </form>
+      <dl class="비교" aria-live="polite" aria-atomic="true">
+        <div><dt>나의 예측</dt><dd id="예측내용">—</dd></div>
+        <div><dt>관찰 결과</dt><dd id="결과내용">—</dd></div>
+      </dl>
+      <p id="안내" class="조작도움" aria-live="polite"></p>
+    </section>
+  </div>
+  <footer class="아래">
+    <details>
+      <summary>식으로 보기</summary>
+      <p>충돌 전 속도를 u, 충돌 후 속도를 v, 질량을 m, 반발 계수를 e라고 해요. 오른쪽이 양의 방향이에요.</p>
+      <p>수레의 운동량 p = mv, 운동 에너지 K = ½mv²</p>
+      <p>운동량 보존 m<sub>A</sub>u<sub>A</sub> + m<sub>B</sub>u<sub>B</sub> = m<sub>A</sub>v<sub>A</sub> + m<sub>B</sub>v<sub>B</sub></p>
+      <p>접근하는 수레의 반발 계수 e = (v<sub>B</sub> − v<sub>A</sub>) / (u<sub>A</sub> − u<sub>B</sub>)</p>
+    </details>
+    <p class="가정" id="가정"></p>
+    <details id="교사" hidden>
+      <summary>교사 화면</summary>
+      <p id="교육과정"></p>
+      <h2>관찰 결과와 범위</h2>
+      <p>충돌이 일어나면 반발 계수에 관계없이 두 수레의 운동량 합이 일정해요. 운동 에너지 합은 완전 탄성 충돌에서만 일정해요.</p>
+      <p id="정답범위"></p>
+      <h2>자주 하는 오해</h2>
+      <p>수레 하나의 운동량도 일정하다고 생각하기 쉬워요. 각 수레의 막대와 합의 막대를 따로 비교해 보세요.</p>
+      <p>운동 에너지가 줄면 에너지가 사라졌다고 생각하기 쉬워요. 실제 수레에서는 변형, 열, 소리 등으로 에너지가 옮겨간다는 점을 짚어 보세요.</p>
+      <h2>발문 예시</h2>
+      <ul>
+        <li>두 수레가 모두 움직여도 운동량의 합이 영이 될 수 있나요?</li>
+        <li>수레의 처음 운동을 그대로 두고 반발 계수만 바꿔 보세요. 어느 그래프의 합이 달라지나요?</li>
+      </ul>
+    </details>
+  </footer>
+</main>
+<script>
+// 캔버스 크기와 좌표축을 공통으로 관리한다. 좌표 데이터와 눈금은 실험실에서 넘긴다.
+(function () {
+  'use strict';
+  function 캔버스준비(캔버스) {
+    const 너비 = 캔버스.clientWidth;
+    const 높이 = 캔버스.clientHeight;
+    const 배율 = (window.devicePixelRatio || 1) * (캔버스.getBoundingClientRect().width / 너비 || 1);
+    const 픽셀너비 = Math.round(너비 * 배율);
+    const 픽셀높이 = Math.round(높이 * 배율);
+    if (캔버스.width !== 픽셀너비 || 캔버스.height !== 픽셀높이) {
+      캔버스.width = 픽셀너비;
+      캔버스.height = 픽셀높이;
+    }
+    const 붓 = 캔버스.getContext('2d');
+    붓.setTransform(배율, 0, 0, 배율, 0, 0);
+    붓.clearRect(0, 0, 너비, 높이);
+    return { 붓, 너비, 높이 };
+  }
+
+  function 그래프그리기(캔버스, { 가로, 세로, 계열, 글자 = 11 }) {
+    const { 붓, 너비, 높이 } = 캔버스준비(캔버스);
+    const 왼쪽 = 35, 위 = 글자 + 10, 오른쪽 = 너비 - 13, 아래 = 높이 - 33;
+    const 가로좌표 = (값) => 왼쪽 + (오른쪽 - 왼쪽) * 값 / 가로.최대;
+    const 바닥 = 세로.최소 ?? 0;
+    const 세로좌표 = (값) => 아래 - (아래 - 위) * (값 - 바닥) / (세로.최대 - 바닥);
+    붓.font = 글자 + 'px ' + getComputedStyle(캔버스).fontFamily;
+    붓.fillStyle = '#4a463e';
+    붓.strokeStyle = '#e2ddd2';
+    붓.lineWidth = 1;
+    붓.textAlign = 'left';
+    붓.fillText(세로.이름, 0, 12);
+    붓.textAlign = 'right';
+    for (const 값 of 세로.눈금) {
+      const 위치 = 세로좌표(값);
+      붓.beginPath();
+      붓.moveTo(왼쪽, 위치);
+      붓.lineTo(오른쪽, 위치);
+      붓.stroke();
+      붓.fillText(String(값).replace('-', '−'), 왼쪽 - 6, 위치 + 3);
+    }
+    붓.textAlign = 'center';
+    for (const 값 of 가로.눈금) {
+      const 위치 = 가로좌표(값);
+      붓.beginPath();
+      붓.moveTo(위치, 위);
+      붓.lineTo(위치, 아래);
+      붓.stroke();
+      붓.fillText(String(값), 위치, 아래 + 13);
+    }
+    붓.strokeStyle = '#625c51';
+    붓.beginPath();
+    붓.moveTo(왼쪽, 위);
+    붓.lineTo(왼쪽, 아래);
+    붓.lineTo(오른쪽, 아래);
+    붓.stroke();
+    붓.fillText(가로.이름, (왼쪽 + 오른쪽) / 2, 높이 - 3);
+
+    for (const { 점들, 표시점 = [], 색, 점선 = false } of 계열) {
+      붓.strokeStyle = 붓.fillStyle = 색;
+      붓.lineWidth = 2;
+      붓.setLineDash(점선 ? [5, 4] : []);
+      붓.beginPath();
+      점들.forEach(([가로값, 세로값], 순서) => {
+        const 가로위치 = 가로좌표(가로값), 세로위치 = 세로좌표(세로값);
+        if (순서 === 0) 붓.moveTo(가로위치, 세로위치);
+        else 붓.lineTo(가로위치, 세로위치);
+      });
+      붓.stroke();
+      붓.setLineDash([]);
+      for (const [가로값, 세로값] of 표시점) {
+        const 가로위치 = 가로좌표(가로값), 세로위치 = 세로좌표(세로값);
+        붓.beginPath();
+        if (점선) 붓.rect(가로위치 - 3, 세로위치 - 3, 6, 6);
+        else 붓.arc(가로위치, 세로위치, 3, 0, 2 * Math.PI);
+        붓.fill();
+      }
+    }
+  }
+
+  window.실험그래프 = { 캔버스준비, 그래프그리기 };
+})();
+
+</script>
+<script>
+/**
+ * 수평 직선 위 수레의 병진 운동만 다룬다. 수레는 회전하지 않는 단단한 물체로,
+ * 마찰·공기 저항이 없고 접촉 순간에만 서로 힘을 주고받는다고 가정한다.
+ * 질량·속도·크기·시각은 수업용 모형 설정이다. 실제 물체의 측정값이나 물리 상수는 쓰지 않는다.
+ */
+(function (만들기) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = 만들기();
+  else window.충돌물리 = 만들기();
+})(function () {
+  'use strict';
+  const 범위 = {
+    질량: { 최소: 0.5, 최대: 3, 간격: 0.5 },
+    속도: { 최소: -3, 최대: 3, 간격: 0.5 },
+    반발: { 최소: 0, 최대: 1, 간격: 0.05 },
+  };
+  const 단계들 = [
+    { 질량A: 1, 질량B: 2, 속도A: 2, 속도B: -1, 반발: 0.5 },
+    { 질량A: 1, 질량B: 1, 속도A: 2, 속도B: -2, 반발: 1 },
+  ];
+  const 수레길이 = 0.8;
+  const 시작위치 = [-1.4, 1.4];
+  const 충돌뒤시간 = 0.85;
+  const 미접촉시간 = 1.5;
+  const 계산간격 = 1 / 120;
+  const 잔상간격 = 0.25;
+  const 교육과정 = '【성취기준 확인 필요】';
+  const 가정 = '수평 직선 위에서 마찰과 공기 저항, 수레의 회전을 무시해요. 수레는 닿는 순간에만 서로 힘을 주고받아요.';
+
+  const 합 = ([가, 나]) => 가 + 나;
+
+  function 측정(질량, 속도) {
+    const 운동량 = 속도.map((값, 순서) => 질량[순서] * 값);
+    const 에너지 = 운동량.map((값, 순서) => 값 * 속도[순서] / 2);
+    return { 운동량: [...운동량, 합(운동량)], 에너지: [...에너지, 합(에너지)] };
+  }
+
+  function 실험({ 질량A, 질량B, 속도A, 속도B, 반발 }) {
+    const 질량 = [질량A, 질량B];
+    const 처음속도 = [속도A, 속도B];
+    const 접근속도 = 속도A - 속도B;
+    const 충돌시각 = 접근속도 > 0 ? (시작위치[1] - 시작위치[0] - 수레길이) / 접근속도 : null;
+    const 질량중심속도 = (질량A * 속도A + 질량B * 속도B) / 합(질량);
+    const 벌어지는속도 = 반발 * 접근속도;
+    const 나중속도 = 충돌시각 === null ? 처음속도 : [
+      질량중심속도 - 질량B / 합(질량) * 벌어지는속도,
+      질량중심속도 + 질량A / 합(질량) * 벌어지는속도,
+    ];
+    return {
+      질량, 처음속도, 나중속도, 충돌시각,
+      끝: 충돌시각 === null ? 미접촉시간 : 충돌시각 + 충돌뒤시간,
+      전: 측정(질량, 처음속도),
+      후: 측정(질량, 나중속도),
+    };
+  }
+
+  function 상태(실험값, 시간) {
+    const { 충돌시각, 처음속도, 나중속도 } = 실험값;
+    const 충돌뒤 = 충돌시각 !== null && 시간 >= 충돌시각;
+    const 충돌전시간 = 충돌뒤 ? 충돌시각 : 시간;
+    const 충돌후시간 = 충돌뒤 ? 시간 - 충돌시각 : 0;
+    const 위치 = 시작위치.map((값, 순서) =>
+      값 + 처음속도[순서] * 충돌전시간 + 나중속도[순서] * 충돌후시간);
+    return { 시간, 위치, 속도: 충돌뒤 ? 나중속도 : 처음속도, 충돌뒤 };
+  }
+
+  function 기록(실험값, 간격 = 계산간격) {
+    if (!Number.isFinite(간격) || 간격 <= 0) throw new RangeError('시간 간격은 양수여야 합니다.');
+    const 점들 = Array.from({ length: Math.ceil(실험값.끝 / 간격) },
+      (_, 순서) => 상태(실험값, 순서 * 간격));
+    return [...점들, 상태(실험값, 실험값.끝)];
+  }
+
+  function 위치범위(실험값) {
+    const 끝점들 = [0, 실험값.충돌시각 ?? 0, 실험값.끝]
+      .flatMap((시간) => 상태(실험값, 시간).위치);
+    return [Math.floor(Math.min(-3, ...끝점들) - 수레길이), Math.ceil(Math.max(3, ...끝점들) + 수레길이)];
+  }
+
+  const 에너지잔존 = ({ 전, 후 }) => 전.에너지[2] > 0 ? 후.에너지[2] / 전.에너지[2] : null;
+  const 잔존범위 = [범위.반발.최소, 범위.반발.최대].map((반발) =>
+    에너지잔존(실험({ ...단계들[1], 반발 })));
+
+  function 축눈금(실험값, 항목) {
+    const 최대 = Math.max(1, ...실험값.전[항목].map(Math.abs), ...실험값.후[항목].map(Math.abs));
+    const 목표 = 항목 === '운동량' ? 최대 / 2 : 최대 / 4;
+    const 간격 = [0.25, 0.5, 1, 2, 5, 10, 20].find((값) => 값 >= 목표);
+    const 하한 = 항목 === '운동량' ? -2 : 0;
+    return Array.from({ length: 5 }, (_, 순서) => (순서 + 하한) * 간격);
+  }
+
+  return { 범위, 단계들, 수레길이, 잔상간격, 교육과정, 가정, 계산간격,
+    실험, 상태, 기록, 위치범위, 에너지잔존, 잔존범위, 축눈금 };
+});
+
+</script>
+<script>
+// 공통 캔버스 초기화를 쓰고, 부호가 있는 가로축에 전후 막대를 나란히 그린다.
+(function () {
+  'use strict';
+  const 숫자 = (값) => String(Number(값.toFixed(2))).replace('-', '−');
+
+  function 그리기(캔버스, { 전, 후, 눈금, 단위, 색들 }) {
+    const { 붓, 너비, 높이 } = window.실험그래프.캔버스준비(캔버스);
+    const 왼쪽 = 32, 오른쪽 = 너비 - 34;
+    const 처음 = 눈금[0], 폭 = 눈금.at(-1) - 처음;
+    const 가로 = (값) => 왼쪽 + (값 - 처음) / 폭 * (오른쪽 - 왼쪽);
+    const 영점 = 가로(0);
+    붓.font = '11px ' + getComputedStyle(캔버스).fontFamily;
+    붓.textAlign = 'center';
+    for (const 값 of 눈금) {
+      const x = 가로(값);
+      붓.strokeStyle = 값 === 0 ? '#625c51' : '#e2ddd2';
+      붓.beginPath();
+      붓.moveTo(x, 3);
+      붓.lineTo(x, 높이 - 32);
+      붓.stroke();
+      붓.fillStyle = '#625c51';
+      붓.fillText(숫자(값), x, 높이 - 18);
+    }
+    붓.fillText(단위, (왼쪽 + 오른쪽) / 2, 높이 - 3);
+    ['A', 'B', '합'].forEach((이름, 순서) => {
+      const y = 9 + 순서 * (높이 - 35) / 3;
+      붓.fillStyle = '#1f1e1d';
+      붓.textAlign = 'left';
+      붓.fillText(이름, 3, y + 12);
+      function 막대(값, 위치, 채움) {
+        const 끝 = 가로(값);
+        붓.fillStyle = 붓.strokeStyle = 색들[순서];
+        if (채움) 붓.fillRect(Math.min(영점, 끝), 위치, Math.abs(끝 - 영점), 7);
+        else 붓.strokeRect(Math.min(영점, 끝), 위치, Math.abs(끝 - 영점), 7);
+        붓.textAlign = 값 < 0 ? 'right' : 'left';
+        붓.fillText(숫자(값), 끝 + (값 < 0 ? -4 : 4), 위치 + 7);
+      }
+      막대(전[순서], y, false);
+      if (후) 막대(후[순서], y + 14, true);
+    });
+    const 항목 = 단위 === 'J' ? '운동 에너지' : '운동량';
+    캔버스.setAttribute('aria-label', ['수레 A', '수레 B', '합'].map((이름, 순서) =>
+      이름 + ' ' + 항목 + ' 전 ' + 숫자(전[순서]) + ' ' + 단위 +
+      (후 ? ', 후 ' + 숫자(후[순서]) + ' ' + 단위 : '')).join('. '));
+  }
+
+  window.충돌막대 = { 그리기, 숫자 };
+})();
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const 물리 = window.충돌물리;
+  const { 숫자 } = window.충돌막대;
+  const 찾기 = (이름) => document.getElementById(이름);
+  const 장면 = 찾기('장면');
+  const 단계단추 = [...document.querySelectorAll('.단계 button')];
+  const 조절들 = { 질량A: '질량', 질량B: '질량', 속도A: '속도', 속도B: '속도', 반발: '반발' };
+  const 단위들 = { 질량: ' kg', 속도: ' m/s', 반발: '' };
+  const 표시색 = ['#f5a982', '#8ac8f0'];
+  const 막대색 = ['#a74629', '#285f82', '#1f2a44'];
+  const 항목들 = ['운동량', '에너지'];
+  const 그래프단위 = ['kg·m/s', 'J'];
+  const 질문들 = ['충돌하고 나면 두 수레의 운동량 합은 어떻게 달라질까요?',
+    '반발 계수를 정해 보세요. 충돌 뒤 운동 에너지 합은 어떻게 달라질까요?'];
+  const 선택지 = ['줄어들어요', '그대로예요', '늘어나요', '수레가 만나지 않아요'];
+  let 단계 = 0, 실험값, 궤적, 눈금들, 레일범위, 시간 = 0, 재생 = 0, 시작 = null;
+  let 결과공개 = false;
+
+  function 선(붓, x1, y1, x2, y2) {
+    붓.beginPath();
+    붓.moveTo(x1, y1);
+    붓.lineTo(x2, y2);
+    붓.stroke();
+  }
+
+  function 표식(붓, 순서, x, y, 크기, 채움) {
+    붓.beginPath();
+    if (순서 === 0) 붓.arc(x, y, 크기, 0, 2 * Math.PI);
+    else 붓.rect(x - 크기, y - 크기, 크기 * 2, 크기 * 2);
+    if (채움) 붓.fill();
+    else 붓.stroke();
+  }
+
+  function 장면그리기(상태) {
+    const { 붓, 너비, 높이 } = window.실험그래프.캔버스준비(장면);
+    const [최소, 최대] = 레일범위;
+    const 배율 = (너비 - 74) / (최대 - 최소);
+    const 가로 = (위치) => 37 + (위치 - 최소) * 배율;
+    const 레일 = Math.round(높이 * 0.65);
+    const 반길이 = 물리.수레길이 * 배율 / 2;
+    const 글꼴 = getComputedStyle(장면).fontFamily;
+
+    const 배경 = 붓.createLinearGradient(0, 0, 0, 높이);
+    배경.addColorStop(0, '#263653');
+    배경.addColorStop(1, '#172239');
+    붓.fillStyle = 배경;
+    붓.fillRect(0, 0, 너비, 높이);
+    붓.font = '12px ' + 글꼴;
+    붓.textAlign = 'center';
+    붓.strokeStyle = '#40516e';
+    for (let y = 51; y < 레일; y += 22) 선(붓, 20, y, 너비 - 20, y);
+    for (let 값 = 최소; 값 <= 최대; 값++) {
+      const x = 가로(값);
+      선(붓, x, 46, x, 레일 + 20);
+      붓.fillStyle = '#c8d5eb';
+      붓.fillText(숫자(값), x, 레일 + 36);
+    }
+    붓.fillStyle = '#8397b8';
+    붓.fillRect(20, 레일, 너비 - 40, 5);
+    붓.fillStyle = '#354762';
+    붓.fillRect(20, 레일 + 5, 너비 - 40, 8);
+    붓.fillStyle = '#c8d5eb';
+    붓.fillText('위치 (m) · 오른쪽이 양의 방향', 너비 / 2, 높이 - 13);
+
+    붓.textAlign = 'left';
+    붓.fillStyle = '#fff';
+    붓.font = 'bold 17px ' + 글꼴;
+    붓.fillText(숫자(시간) + ' s', 20, 29);
+    붓.textAlign = 'right';
+    붓.font = '13px ' + 글꼴;
+    붓.fillText(상태.충돌뒤 ? '충돌 후' : 실험값.충돌시각 === null ? '등속 운동' : '충돌 전', 너비 - 20, 29);
+
+    for (let 순서 = 0; 순서 < 실험값.질량.length; 순서++) {
+      const 색 = 표시색[순서];
+      const x = 가로(상태.위치[순서]);
+      const 속도 = 상태.속도[순서];
+      const 화살표높이 = 레일 - 44 - 순서 * 23;
+      const 끝 = x + 속도 * 배율 * 0.38;
+      붓.strokeStyle = 붓.fillStyle = 색;
+      붓.globalAlpha = 0.48;
+      const 최근 = Math.max(0, 시간 - 1.5);
+      for (let 시각 = Math.ceil(최근 / 물리.잔상간격) * 물리.잔상간격;
+        시각 < 시간; 시각 += 물리.잔상간격) {
+        const 잔상 = 물리.상태(실험값, 시각);
+        표식(붓, 순서, 가로(잔상.위치[순서]), 레일 + 20, 4, false);
+      }
+      붓.globalAlpha = 1;
+      if (속도 !== 0) {
+        const 방향 = Math.sign(속도);
+        선(붓, x, 화살표높이, 끝, 화살표높이);
+        선(붓, 끝, 화살표높이, 끝 - 6 * 방향, 화살표높이 - 4);
+        선(붓, 끝, 화살표높이, 끝 - 6 * 방향, 화살표높이 + 4);
+      }
+      붓.textAlign = 'center';
+      붓.fillText(['A', 'B'][순서] + '  ' + 숫자(속도) + ' m/s',
+        Math.max(49, Math.min(너비 - 49, (x + 끝) / 2)), 화살표높이 - 7);
+      붓.fillRect(x - 반길이 + 1, 레일 - 34, 반길이 * 2 - 2, 24);
+      붓.fillStyle = '#172239';
+      표식(붓, 순서, x, 레일 - 22, 5, true);
+      for (const 방향 of [-1, 1]) {
+        붓.strokeStyle = '#d9e3f4';
+        붓.beginPath();
+        붓.arc(x + 방향 * 반길이 * 0.55, 레일 - 6, 5, 0, 2 * Math.PI);
+        붓.fill();
+        붓.stroke();
+      }
+    }
+  }
+
+  function 그리기() {
+    const 상태 = 물리.상태(실험값, 시간);
+    장면그리기(상태);
+    항목들.forEach((항목, 순서) => {
+      const 후 = 상태.충돌뒤 || 결과공개 ? 실험값.후[항목] : null;
+      window.충돌막대.그리기(찾기(항목), {
+        전: 실험값.전[항목], 후, 눈금: 눈금들[순서], 단위: 그래프단위[순서], 색들: 막대색,
+      });
+    });
+  }
+
+  function 잠금(실행중) {
+    for (const 이름 of Object.keys(조절들)) 찾기(이름).disabled = 실행중;
+    찾기('예측').disabled = 실행중;
+    찾기('실행').disabled = 실행중;
+  }
+
+  function 준비() {
+    cancelAnimationFrame(재생);
+    시작 = null;
+    시간 = 0;
+    결과공개 = false;
+    잠금(false);
+    const 설정 = {};
+    for (const [이름, 종류] of Object.entries(조절들)) {
+      const 입력 = 찾기(이름);
+      설정[이름] = 입력.valueAsNumber;
+      찾기(이름 + '표시').textContent = 숫자(설정[이름]) + 단위들[종류];
+    }
+    실험값 = 물리.실험(설정);
+    궤적 = 물리.기록(실험값);
+    눈금들 = 항목들.map((항목) => 물리.축눈금(실험값, 항목));
+    레일범위 = 물리.위치범위(실험값);
+    찾기('예측').value = '';
+    찾기('예측내용').textContent = '—';
+    찾기('결과내용').textContent = '—';
+    항목들.forEach((항목) => {
+      찾기(항목).closest('figure').querySelector('small').textContent = '윤곽은 전 · 채움은 후';
+    });
+    찾기('안내').textContent = '';
+    그리기();
+  }
+
+  function 단계선택(선택) {
+    단계 = 선택;
+    단계단추.forEach((단추, 순서) => 단추.setAttribute('aria-pressed', String(순서 === 선택)));
+    찾기('질문').textContent = 질문들[선택];
+    for (const [이름, 값] of Object.entries(물리.단계들[선택])) 찾기(이름).value = 값;
+    준비();
+  }
+
+  function 마치기() {
+    결과공개 = true;
+    잠금(false);
+    if (실험값.충돌시각 === null) {
+      항목들.forEach((항목) => {
+        찾기(항목).closest('figure').querySelector('small').textContent = '윤곽은 시작 · 채움은 끝';
+      });
+      찾기('결과내용').textContent = '수레가 만나지 않았어요.';
+      찾기('안내').textContent = '뒤에 있는 A의 속도를 B보다 크게 바꾸면 두 수레가 만나요.';
+      그리기();
+      return;
+    }
+    const 항목 = 항목들[단계];
+    const 전 = 실험값.전[항목][2], 후 = 실험값.후[항목][2];
+    찾기('결과내용').textContent = 숫자(전) + ' → ' + 숫자(후) + ' ' + 그래프단위[단계];
+    const 잔존 = 물리.에너지잔존(실험값);
+    찾기('안내').textContent = 단계 === 0
+      ? '각 수레의 운동량과 두 수레의 합을 따로 비교해 보세요.'
+      : '처음 운동 에너지의 ' + 숫자(잔존 * 100) + '%가 남았어요. 반발 계수만 바꿔 보세요.';
+  }
+
+  function 진행(현재) {
+    시작 ??= 현재;
+    const 지난 = (현재 - 시작) / 1000;
+    const 순서 = Math.min(궤적.length - 1, Math.floor(지난 / 물리.계산간격));
+    시간 = 지난 >= 실험값.끝 ? 실험값.끝 : 궤적[순서].시간;
+    그리기();
+    if (시간 < 실험값.끝) 재생 = requestAnimationFrame(진행);
+    else 마치기();
+  }
+
+  for (const [이름, 종류] of Object.entries(조절들)) {
+    const 입력 = 찾기(이름);
+    const { 최소, 최대, 간격 } = 물리.범위[종류];
+    입력.min = 최소;
+    입력.max = 최대;
+    입력.step = 간격;
+    입력.addEventListener('input', 준비);
+  }
+  찾기('예측').append(new Option('선택해 보세요', ''),
+    ...선택지.map((내용) => new Option(내용, 내용)));
+  찾기('실행폼').addEventListener('submit', (이벤트) => {
+    이벤트.preventDefault();
+    const 예측 = 찾기('예측').value;
+    준비();
+    찾기('예측').value = 예측;
+    찾기('예측내용').textContent = 예측;
+    찾기('결과내용').textContent = '관찰 중…';
+    잠금(true);
+    재생 = requestAnimationFrame(진행);
+  });
+  찾기('초기화').addEventListener('click', 준비);
+  단계단추.forEach((단추, 순서) => 단추.addEventListener('click', () => 단계선택(순서)));
+  찾기('장면설명').textContent = '○ 수레 A · □ 수레 B · ' + 숫자(물리.잔상간격) + ' s마다 위치를 남겨요.';
+  찾기('가정').textContent = 물리.가정;
+  찾기('교사').hidden = !new URLSearchParams(location.search).has('교사');
+  찾기('교육과정').textContent = 물리.교육과정;
+  찾기('정답범위').textContent = '반발과 운동 에너지 단계의 기본 질량·속도를 쓰면 처음 운동 에너지의 ' +
+    물리.잔존범위.map((비율) => 숫자(비율 * 100) + '%').join('~') + '가 남아요. ' +
+    '두 수레가 접근하지 않으면 충돌이 없으므로 각 수레의 운동량과 운동 에너지가 유지돼요.';
+  단계선택(0);
+  new ResizeObserver(그리기).observe(장면);
+  document.fonts.ready.then(그리기);
+})();
+
+</script>
+</body>
+</html>

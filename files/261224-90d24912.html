@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수평으로 던진 공과 뉴턴의 대포</title>
+<style>
+/*
+Copyright (c) 2021 Kil Hyung-jin, with Reserved Font Name Pretendard.
+https://github.com/orioncactus/pretendard
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/
+/* [0] */
+
+
+/* [1] */
+
+
+/* [2] */
+
+
+/* [3] */
+
+
+/* [4] */
+
+
+/* [5] */
+
+
+/* [6] */
+
+
+/* [7] */
+
+
+/* [8] */
+
+
+/* [9] */
+
+
+/* [10] */
+
+
+/* [11] */
+
+
+/* [12] */
+
+
+/* [13] */
+
+
+/* [14] */
+
+
+/* [15] */
+
+
+/* [16] */
+
+
+/* [17] */
+
+
+/* [18] */
+
+
+/* [19] */
+
+
+/* [20] */
+
+
+/* [21] */
+
+
+/* [22] */
+
+
+/* [23] */
+
+
+/* [24] */
+
+
+/* [25] */
+
+
+/* [26] */
+
+
+/* [27] */
+
+
+/* [28] */
+
+
+/* [29] */
+
+
+/* [30] */
+
+
+/* [31] */
+
+
+/* [32] */
+
+
+/* [33] */
+
+
+/* [34] */
+
+
+/* [35] */
+
+
+/* [36] */
+
+
+/* [37] */
+
+
+/* [38] */
+
+
+/* [39] */
+
+
+/* [40] */
+
+
+/* [41] */
+
+
+/* [42] */
+
+
+/* [43] */
+
+
+/* [44] */
+
+
+/* [45] */
+
+
+/* [46] */
+
+
+/* [47] */
+
+
+/* [48] */
+
+
+/* [49] */
+
+
+/* [50] */
+
+
+/* [51] */
+
+
+/* [52] */
+
+
+/* [53] */
+
+
+/* [54] */
+
+
+/* [55] */
+
+
+/* [56] */
+
+
+/* [57] */
+
+
+/* [58] */
+
+
+/* [59] */
+
+
+/* [60] */
+
+
+/* [61] */
+
+
+/* [62] */
+
+
+/* [63] */
+
+
+/* [64] */
+
+
+/* [65] */
+
+
+/* [66] */
+
+
+/* [67] */
+
+
+/* [68] */
+
+
+/* [69] */
+
+
+/* [70] */
+
+
+/* [71] */
+
+
+/* [72] */
+
+
+/* [73] */
+
+
+/* [74] */
+
+
+/* [75] */
+
+
+/* [76] */
+
+
+/* [77] */
+
+
+/* [78] */
+
+
+/* [79] */
+
+
+/* [80] */
+
+
+/* [81] */
+
+
+/* [82] */
+
+
+/* [83] */
+
+
+/* [84] */
+
+
+/* [85] */
+
+
+/* [86] */
+
+
+/* [87] */
+
+
+/* [88] */
+
+
+/* [89] */
+
+
+/* [90] */
+
+
+/* [91] */
+
+
+</style>
+<style>
+:root {
+  --바탕: #faf9f5;
+  --종이: #fff;
+  --크림: #f6f3ec;
+  --점토: #a74629;
+  --연한점토: #fbeee7;
+  --글: #1f1e1d;
+  --보조: #625c51;
+  --선: #e2ddd2;
+  --입력선: #a69c8b;
+  --남색: #1f2a44;
+  --비교선: #285f82;
+  --반경: 10px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--바탕);
+  color: var(--글);
+  font: 15px/1.5 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  word-break: keep-all;
+}
+.실험실 { max-width: 1360px; margin: auto; padding: 16px 20px 24px; }
+.머리 { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--점토); margin-bottom: 14px; }
+h1 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.045em; line-height: 1.2; margin: 0; }
+h2 { font-size: 17px; margin: 0 0 6px; }
+p { margin: 0; }
+.부제 { margin-top: 4px; color: var(--보조); }
+.본문 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .38fr); gap: 14px; align-items: start; }
+.관찰 { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(212px, 1fr); gap: 10px; align-items: stretch; }
+.장면틀 { background: var(--남색); border-radius: var(--반경); overflow: hidden; margin: 0; display: flex; flex-direction: column; }
+.장면 { display: block; width: 100%; height: clamp(210px, 33vh, 320px); flex: 1 0 auto; }
+.장면틀 figcaption { color: white; padding: 9px 12px; font-size: 13px; border-top: 1px solid #51617d; }
+.그래프들 { display: grid; gap: 8px; min-width: 0; }
+.그래프 { margin: 0; border: 1px solid var(--선); border-radius: var(--반경); background: var(--종이); padding: 5px 8px; }
+.그래프 figcaption { font-size: 13px; font-weight: 700; }
+.그래프 canvas { display: block; width: 100%; height: clamp(106px, 17vh, 144px); }
+.카드 { border: 1px solid var(--선); border-radius: var(--반경); background: var(--종이); padding: 13px; min-width: 0; }
+.단계, .단추들 { display: flex; gap: 6px; flex-wrap: wrap; }
+button, select {
+  min-height: 44px; font: inherit; color: inherit; background: var(--종이);
+  border: 1px solid var(--입력선); border-radius: 7px; padding: 6px 12px;
+}
+button { cursor: pointer; font-weight: 650; }
+button:hover { background: var(--크림); }
+button[aria-pressed="true"] { background: var(--연한점토); color: var(--점토); border-color: var(--점토); }
+button.주단추 { background: var(--점토); color: white; border-color: var(--점토); }
+button:disabled { opacity: .65; cursor: default; }
+:focus-visible { outline: 3px solid var(--비교선); outline-offset: 2px; }
+.조작 { display: grid; gap: 9px; }
+.조작 label { display: block; font-weight: 650; }
+select { width: 100%; margin-top: 3px; }
+input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--점토); display: block; }
+.질문 { background: var(--크림); padding: 8px 10px; border-left: 3px solid var(--점토); }
+.비교 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.비교 div { background: var(--크림); border-radius: 7px; padding: 7px 9px; }
+.비교 dt { font-size: 13px; font-weight: 700; color: var(--보조); }
+.비교 dd { margin: 3px 0 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+.계기 { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-variant-numeric: tabular-nums; }
+.계기 div { display: flex; gap: 5px; }
+.계기 dt { color: var(--보조); }
+.계기 dd { margin: 0; font-weight: 700; }
+.아래 { margin-top: 12px; border-top: 1px solid var(--선); padding-top: 8px; }
+details + details { margin-top: 4px; }
+summary { cursor: pointer; width: fit-content; padding: 4px 0; font-weight: 700; }
+details p, details ul { margin: 5px 0; }
+.가정 { font-size: 13px; color: var(--보조); margin-top: 7px; }
+@media (max-width: 900px) {
+  .관찰 { grid-template-columns: 1fr; }
+  .장면 { height: 180px; flex: auto; }
+  .그래프들 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .실험실 { padding: 12px; }
+  .머리 { align-items: start; flex-direction: column; }
+  .본문 { grid-template-columns: 1fr; }
+}
+@media (max-height: 650px) and (min-width: 641px) {
+  .실험실 { padding-top: 10px; padding-bottom: 12px; }
+  .머리 { padding-bottom: 8px; margin-bottom: 10px; }
+  .조작 { gap: 6px; }
+  .카드 { padding: 10px; }
+  .질문 { padding-block: 6px; }
+  .비교 div { padding-block: 5px; }
+  .아래 { margin-top: 8px; padding-top: 5px; }
+  .가정 { margin-top: 4px; }
+}
+
+</style>
+<style>
+.투사체 .장면 { height: clamp(265px, 53vh, 406px); }
+.투사체 .그래프들 { grid-template-columns: 1fr; }
+.투사체 .그래프 { display: grid; grid-template-rows: auto 1fr auto; }
+.투사체 .그래프 canvas { height: 100%; min-height: 133px; }
+.투사체 .범례 { color: var(--보조); font-size: 13px; padding: 5px 2px 0; }
+@media (max-width: 900px) {
+  .투사체 .장면 { height: clamp(180px, 32vh, 245px); }
+  .투사체 .그래프 canvas { height: 133px; }
+}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></head>
+<body>
+<main class="실험실 투사체">
+  <header class="머리">
+    <div>
+      <h1>수평으로 던진 공과 뉴턴의 대포</h1>
+      <p class="부제">공이 옆으로 가는 동안 아래로 얼마나 떨어지는지 살펴보세요.</p>
+    </div>
+    <nav class="단계" aria-label="실험 단계">
+      <button type="button" aria-pressed="true">두 공의 낙하</button>
+      <button type="button" aria-pressed="false">뉴턴의 대포</button>
+    </nav>
+  </header>
+  <div class="본문">
+    <section class="관찰" aria-label="실험 장면과 실시간 그래프">
+      <figure class="장면틀">
+        <canvas id="장면" class="장면" role="img"></canvas>
+        <figcaption id="장면설명"></figcaption>
+      </figure>
+      <div class="그래프들">
+        <figure class="그래프">
+          <figcaption id="그래프제목"></figcaption>
+          <canvas id="그래프" role="img"></canvas>
+          <p class="범례" id="범례"></p>
+        </figure>
+      </div>
+    </section>
+    <section class="카드 조작" aria-label="실험 조작">
+      <p id="질문" class="질문"></p>
+      <div>
+        <label for="속력">출발 수평 속력 <output id="속력표시" for="속력"></output></label>
+        <input id="속력" type="range">
+      </div>
+      <form id="실행폼" class="조작">
+        <label for="예측">예측을 골라 보세요
+          <select id="예측" required></select>
+        </label>
+        <div class="단추들">
+          <button id="실행" type="submit" class="주단추">실험 시작</button>
+          <button id="초기화" type="button">다시 준비</button>
+        </div>
+      </form>
+      <dl class="계기">
+        <div><dt>시간</dt><dd id="시간"></dd></div>
+        <div><dt id="높이이름">높이</dt><dd id="높이"></dd></div>
+      </dl>
+      <dl class="비교" aria-live="polite" aria-atomic="true">
+        <div><dt>나의 예측</dt><dd id="예측내용">—</dd></div>
+        <div><dt>관찰 결과</dt><dd id="결과내용">—</dd></div>
+      </dl>
+    </section>
+  </div>
+  <footer class="아래">
+    <details>
+      <summary>식으로 보기</summary>
+      <p>낙하에서 x는 수평 거리, y는 땅 위 높이, h는 출발 높이, g는 중력 가속도예요.</p>
+      <p>x = v₀t, y = h − ½gt², 착지 시간 t = √(2h/g)</p>
+      <p>대포에서 r은 지구 중심부터 포탄까지 거리예요. 중력 가속도의 크기는 GM/r²이고 방향은 지구 중심 쪽이에요. 원 궤도에서는 v = √(GM/r)이에요.</p>
+      <p id="상수"></p>
+    </details>
+    <p class="가정" id="가정"></p>
+    <details id="교사" hidden>
+      <summary>교사 화면</summary>
+      <p id="교육과정"></p>
+      <h2>관찰 결과와 범위</h2>
+      <p id="낙하정답"></p>
+      <p id="대포정답"></p>
+      <h2>자주 하는 오해</h2>
+      <p>옆으로 더 멀리 간 공이 더 오래 떠 있다고 생각하기 쉬워요. 같은 시각에 찍힌 원과 사각형의 높이를 견줘 보게 하세요.</p>
+      <p>포탄이 돌기 시작하면 중력이 사라진다고 생각하기 쉬워요. 포탄이 계속 지구 쪽으로 휘어지는 까닭을 물어보세요.</p>
+      <h2>발문 예시</h2>
+      <ul>
+        <li>수평 속력을 두 배로 바꾸면 착지 시각과 거리는 각각 어떻게 달라지나요?</li>
+        <li>한 바퀴를 도는 포탄의 고도는 항상 일정한가요? 속력을 조금 올려 두 그래프를 비교해 보세요.</li>
+      </ul>
+    </details>
+  </footer>
+</main>
+<script>
+// 캔버스 크기와 좌표축을 공통으로 관리한다. 좌표 데이터와 눈금은 실험실에서 넘긴다.
+(function () {
+  'use strict';
+  function 캔버스준비(캔버스) {
+    const 너비 = 캔버스.clientWidth;
+    const 높이 = 캔버스.clientHeight;
+    const 배율 = (window.devicePixelRatio || 1) * (캔버스.getBoundingClientRect().width / 너비 || 1);
+    const 픽셀너비 = Math.round(너비 * 배율);
+    const 픽셀높이 = Math.round(높이 * 배율);
+    if (캔버스.width !== 픽셀너비 || 캔버스.height !== 픽셀높이) {
+      캔버스.width = 픽셀너비;
+      캔버스.height = 픽셀높이;
+    }
+    const 붓 = 캔버스.getContext('2d');
+    붓.setTransform(배율, 0, 0, 배율, 0, 0);
+    붓.clearRect(0, 0, 너비, 높이);
+    return { 붓, 너비, 높이 };
+  }
+
+  function 그래프그리기(캔버스, { 가로, 세로, 계열, 글자 = 11 }) {
+    const { 붓, 너비, 높이 } = 캔버스준비(캔버스);
+    const 왼쪽 = 35, 위 = 글자 + 10, 오른쪽 = 너비 - 13, 아래 = 높이 - 33;
+    const 가로좌표 = (값) => 왼쪽 + (오른쪽 - 왼쪽) * 값 / 가로.최대;
+    const 바닥 = 세로.최소 ?? 0;
+    const 세로좌표 = (값) => 아래 - (아래 - 위) * (값 - 바닥) / (세로.최대 - 바닥);
+    붓.font = 글자 + 'px ' + getComputedStyle(캔버스).fontFamily;
+    붓.fillStyle = '#4a463e';
+    붓.strokeStyle = '#e2ddd2';
+    붓.lineWidth = 1;
+    붓.textAlign = 'left';
+    붓.fillText(세로.이름, 0, 12);
+    붓.textAlign = 'right';
+    for (const 값 of 세로.눈금) {
+      const 위치 = 세로좌표(값);
+      붓.beginPath();
+      붓.moveTo(왼쪽, 위치);
+      붓.lineTo(오른쪽, 위치);
+      붓.stroke();
+      붓.fillText(String(값).replace('-', '−'), 왼쪽 - 6, 위치 + 3);
+    }
+    붓.textAlign = 'center';
+    for (const 값 of 가로.눈금) {
+      const 위치 = 가로좌표(값);
+      붓.beginPath();
+      붓.moveTo(위치, 위);
+      붓.lineTo(위치, 아래);
+      붓.stroke();
+      붓.fillText(String(값), 위치, 아래 + 13);
+    }
+    붓.strokeStyle = '#625c51';
+    붓.beginPath();
+    붓.moveTo(왼쪽, 위);
+    붓.lineTo(왼쪽, 아래);
+    붓.lineTo(오른쪽, 아래);
+    붓.stroke();
+    붓.fillText(가로.이름, (왼쪽 + 오른쪽) / 2, 높이 - 3);
+
+    for (const { 점들, 표시점 = [], 색, 점선 = false } of 계열) {
+      붓.strokeStyle = 붓.fillStyle = 색;
+      붓.lineWidth = 2;
+      붓.setLineDash(점선 ? [5, 4] : []);
+      붓.beginPath();
+      점들.forEach(([가로값, 세로값], 순서) => {
+        const 가로위치 = 가로좌표(가로값), 세로위치 = 세로좌표(세로값);
+        if (순서 === 0) 붓.moveTo(가로위치, 세로위치);
+        else 붓.lineTo(가로위치, 세로위치);
+      });
+      붓.stroke();
+      붓.setLineDash([]);
+      for (const [가로값, 세로값] of 표시점) {
+        const 가로위치 = 가로좌표(가로값), 세로위치 = 세로좌표(세로값);
+        붓.beginPath();
+        if (점선) 붓.rect(가로위치 - 3, 세로위치 - 3, 6, 6);
+        else 붓.arc(가로위치, 세로위치, 3, 0, 2 * Math.PI);
+        붓.fill();
+      }
+    }
+  }
+
+  window.실험그래프 = { 캔버스준비, 그래프그리기 };
+})();
+
+</script>
+<script>
+/**
+ * 두 공과 포탄은 질점이다. 공기 저항, 지구 자전과 다른 천체의 중력을 무시한다.
+ * 낙하 실험은 평평한 땅과 일정한 연직 중력, 대포 실험은 구형 지구와 중심 중력을 쓴다.
+ * 산은 출발 높이만 정하며 충돌 판정은 구형 지표에서 한다.
+ * 표준 중력 9.80665 m/s², 지구 평균 반지름 6371 km — NASA Earth Fact Sheet
+ * https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+ * 지구 GM 398600.435507 km³/s² — JPL Astrodynamic Parameters (DE440)
+ * https://ssd.jpl.nasa.gov/astro_par.html
+ */
+(function (만들기) {
+  'use strict';
+  if (typeof module === 'object' && module.exports) module.exports = 만들기();
+  else window.투사체물리 = 만들기();
+})(function () {
+  'use strict';
+  const 중력 = 9.80665;
+  const 지구반지름 = 6371;
+  const 지구중력계수 = 398600.435507;
+  const 낙하높이 = 20;
+  const 산높이 = 600;
+  const 출발반지름 = 지구반지름 + 산높이;
+  const 낙하범위 = { 최소: 2, 최대: 12, 간격: 1, 기본: 7 };
+  const 대포범위 = { 최소: 4, 최대: 8, 간격: 0.01, 기본: 6 };
+  const 낙하간격 = 1 / 120;
+  const 대포간격 = 1;
+  const 낙하잔상간격 = 0.25;
+  const 대포잔상간격 = 240;
+  const 교육과정 = '10통과1-03-03';
+  const 가정 = '공과 포탄을 질점으로 보고 공기 저항과 지구 자전을 무시해요. 낙하는 평평한 땅과 일정한 중력, 대포는 구형 지구와 중심 중력으로 계산해요. 산은 출발 높이만 정해요.';
+
+  const 낙하시간 = () => Math.sqrt(2 * 낙하높이 / 중력);
+  const 원궤도속력 = () => Math.sqrt(지구중력계수 / 출발반지름);
+  const 원궤도주기 = () => 2 * Math.PI * 출발반지름 / 원궤도속력();
+  const 접선한계속력 = () => Math.sqrt(2 * 지구중력계수 * 지구반지름 /
+    (출발반지름 * (출발반지름 + 지구반지름)));
+
+  function 교사수치() {
+    const 접선속력 = 접선한계속력();
+    return {
+      접선속력,
+      완주최소: Math.ceil(접선속력 / 대포범위.간격) * 대포범위.간격,
+      착지거리최소: 낙하범위.최소 * 낙하시간(),
+      착지거리최대: 낙하범위.최대 * 낙하시간(),
+    };
+  }
+
+  function 낙하상태(시간, 속력) {
+    return { 시간, x: 속력 * 시간, y: Math.max(0, 낙하높이 - 중력 * 시간 ** 2 / 2),
+      vx: 속력, vy: -중력 * 시간 };
+  }
+
+  function 낙하기록(속력, 간격 = 낙하간격) {
+    const 끝 = 낙하시간();
+    const 점들 = Array.from({ length: Math.ceil(끝 / 간격) }, (_, 번호) => 낙하상태(번호 * 간격, 속력));
+    점들.push({ ...낙하상태(끝, 속력), y: 0 });
+    return 점들;
+  }
+
+  function 중력성분(x, y) {
+    const 비율 = -지구중력계수 / Math.hypot(x, y) ** 3;
+    return [비율 * x, 비율 * y];
+  }
+
+  // 속도 베를레 적분으로 한 걸음의 처음과 끝에서 중심 중력을 반영한다.
+  function 대포한걸음(점, 간격) {
+    const [ax, ay] = 중력성분(점.x, 점.y);
+    const x = 점.x + 점.vx * 간격 + ax * 간격 ** 2 / 2;
+    const y = 점.y + 점.vy * 간격 + ay * 간격 ** 2 / 2;
+    const [다음ax, 다음ay] = 중력성분(x, y);
+    return { 시간: 점.시간 + 간격, x, y,
+      vx: 점.vx + (ax + 다음ax) * 간격 / 2,
+      vy: 점.vy + (ay + 다음ay) * 간격 / 2 };
+  }
+
+  const 고도 = ({ x, y }) => Math.hypot(x, y) - 지구반지름;
+  const 타원긴반지름 = (속력) => 1 / (2 / 출발반지름 - 속력 ** 2 / 지구중력계수);
+  const 타원주기 = (속력) => 2 * Math.PI * Math.sqrt(타원긴반지름(속력) ** 3 / 지구중력계수);
+
+  function 대포기록(속력, 간격 = 대포간격) {
+    let 점 = { 시간: 0, x: 0, y: 출발반지름, vx: 속력, vy: 0 };
+    const 점들 = [점];
+    // 허용 속력은 탈출 속력 미만이다. 한 바퀴가 끝나면 출발 반직선을 다시 지난다.
+    const 최대시간 = 타원주기(속력) * 1.01;
+    while (점.시간 < 최대시간) {
+      const 다음 = 대포한걸음(점, 간격);
+      const 충돌 = 고도(다음) <= 0;
+      const 완주 = 점.x < 0 && 다음.x >= 0 && 다음.y > 0;
+      if (충돌 || 완주) {
+        const 경계 = 충돌 ? 고도 : (상태) => -상태.x;
+        let 왼쪽 = 0, 오른쪽 = 간격;
+        for (let 반복 = 0; 반복 < 32; 반복++) {
+          const 중간 = (왼쪽 + 오른쪽) / 2;
+          if (경계(대포한걸음(점, 중간)) > 0) 왼쪽 = 중간;
+          else 오른쪽 = 중간;
+        }
+        점들.push(대포한걸음(점, (왼쪽 + 오른쪽) / 2));
+        return { 점들, 결과: 충돌 ? '충돌' : '완주' };
+      }
+      점들.push(다음);
+      점 = 다음;
+    }
+    return { 점들, 결과: '관찰 종료' };
+  }
+
+  function 축(이름, 최대, 칸수) {
+    return { 이름, 최대, 눈금: Array.from({ length: 칸수 + 1 },
+      (_, 번호) => Number((최대 * 번호 / 칸수).toFixed(2))) };
+  }
+  const 대포시간최대 = Math.ceil(타원주기(대포범위.최대) / 60 / 20) * 20;
+  const 궤도최대반지름 = 2 * 타원긴반지름(대포범위.최대) - 출발반지름;
+  const 축들 = {
+    초: 축('시간 (s)', Math.ceil(낙하시간() * 2) / 2, 5),
+    분: 축('시간 (min)', 대포시간최대, 4),
+    미터: 축('높이 (m)', 낙하높이, 4),
+    거리: 축('수평 거리 (m)', Math.ceil(낙하범위.최대 * 낙하시간() / 5) * 5, 5),
+    고도: 축('고도 (km)', Math.ceil((궤도최대반지름 - 지구반지름) / 500) * 500, 4),
+  };
+  const 분으로 = (초) => 초 / 60;
+
+  return { 중력, 지구반지름, 지구중력계수, 낙하높이, 산높이, 출발반지름,
+    낙하범위, 대포범위, 낙하간격, 대포간격, 낙하잔상간격, 대포잔상간격,
+    교육과정, 가정, 낙하시간, 원궤도속력, 원궤도주기, 접선한계속력, 낙하상태,
+    낙하기록, 대포기록, 고도, 궤도최대반지름, 축들, 분으로, 중력성분, 교사수치 };
+});
+
+</script>
+<script>
+// 장면과 그래프는 같은 시간의 물리 기록을 표시한다.
+(function () {
+  'use strict';
+  const 물리 = window.투사체물리;
+  const { 캔버스준비, 그래프그리기 } = window.실험그래프;
+  const 요소 = (이름) => document.getElementById(이름);
+  const 장면 = 요소('장면'), 그래프 = 요소('그래프');
+  const 속력입력 = 요소('속력'), 예측입력 = 요소('예측');
+  const 단추들 = [...document.querySelectorAll('.단계 button')];
+  const 축 = 물리.축들;
+  const 모래색 = '#ffd0a0', 하늘색 = '#a4d9ef', 눈금색 = '#657b9b';
+  const 수 = (값, 자리 = 2) => 값.toFixed(자리);
+  let 대포 = false, 기록, 결과, 틀, 시작, 시간;
+  let 낙하공, 속력, 예측, 잔상;
+
+  function 선(붓, 점들, 색, 굵기 = 1, 점선 = []) {
+    붓.beginPath();
+    붓.strokeStyle = 색;
+    붓.lineWidth = 굵기;
+    붓.setLineDash(점선);
+    붓.moveTo(...점들[0]);
+    for (const 점 of 점들.slice(1)) 붓.lineTo(...점);
+    붓.stroke();
+    붓.setLineDash([]);
+  }
+
+  function 표식(붓, [x, y], 크기, 색, 네모 = false, 빈모양 = false) {
+    붓.beginPath();
+    if (네모) 붓.rect(x - 크기, y - 크기, 크기 * 2, 크기 * 2);
+    else 붓.arc(x, y, 크기, 0, Math.PI * 2);
+    붓.fillStyle = 붓.strokeStyle = 색;
+    붓.lineWidth = 1.5;
+    if (빈모양) 붓.stroke();
+    else 붓.fill();
+  }
+
+  function 화살표(붓, [x, y], dx, dy, 색) {
+    if (Math.hypot(dx, dy) < 9) return;
+    const 끝 = [x + dx, y + dy], 방향 = Math.atan2(dy, dx);
+    const 날개 = (각) => [끝[0] - 7 * Math.cos(방향 + 각), 끝[1] - 7 * Math.sin(방향 + 각)];
+    선(붓, [[x, y], 끝], 색, 1.5);
+    선(붓, [날개(-0.55), 끝, 날개(0.55)], 색, 1.5);
+  }
+
+  function 낙하그리기(붓, 너비, 높이, 점, 지나온점) {
+    const 왼쪽 = 89, 오른쪽 = 너비 - 27, 위 = 61, 바닥 = 높이 - 41;
+    const 가로 = (x) => 왼쪽 + x * (오른쪽 - 왼쪽) / 축.거리.최대;
+    const 세로 = (y) => 바닥 - y * (바닥 - 위) / 물리.낙하높이;
+    const 좌표 = ({ x, y }) => [가로(x), 세로(y)];
+    const 낙하좌표 = ({ y }) => [왼쪽 - 29, 세로(y)];
+    붓.fillStyle = '#33405d';
+    붓.fillRect(0, 바닥, 너비, 높이 - 바닥);
+    붓.fillStyle = '#dce9f5';
+    붓.fillText('높이 (m)', 12, 21);
+    붓.textAlign = 'right';
+    for (const 눈금 of 축.미터.눈금) {
+      선(붓, [[왼쪽 - 39, 세로(눈금)], [오른쪽, 세로(눈금)]], 눈금색, 1, [2, 4]);
+      붓.fillText(String(눈금), 왼쪽 - 46, 세로(눈금) + 4);
+    }
+    붓.textAlign = 'center';
+    for (const 눈금 of 축.거리.눈금) {
+      선(붓, [[가로(눈금), 위], [가로(눈금), 바닥 + 5]], 눈금색, 1, [2, 4]);
+      붓.fillText(String(눈금), 가로(눈금), 바닥 + 17);
+    }
+    붓.fillText('수평 거리 (m)', (왼쪽 + 오른쪽) / 2, 높이 - 7);
+    선(붓, [[왼쪽 - 49, 바닥], [오른쪽, 바닥]], '#dce9f5');
+    붓.textAlign = 'left';
+    붓.fillStyle = 하늘색;
+    붓.fillText('■ 놓은 공', 왼쪽 - 29, 위 - 18);
+    붓.fillStyle = 모래색;
+    붓.fillText('● 던진 공', 왼쪽 + 59, 위 - 18);
+
+    선(붓, 지나온점.map(좌표), 모래색, 1.5);
+    선(붓, [낙하좌표(낙하공[0]), 낙하좌표(점)], 하늘색, 1.5, [4, 4]);
+    for (const 표본 of 잔상) {
+      if (표본.시간 > 점.시간) break;
+      선(붓, [낙하좌표(표본), 좌표(표본)], 눈금색, 1, [3, 5]);
+      표식(붓, 좌표(표본), 3, 모래색, false, true);
+      표식(붓, 낙하좌표(표본), 3, 하늘색, true, true);
+    }
+    선(붓, [낙하좌표(점), 좌표(점)], '#e8f3ff', 1, [6, 4]);
+    표식(붓, 좌표(점), 6, 모래색);
+    표식(붓, 낙하좌표(점), 5, 하늘색, true);
+    // 화살표는 화면 좌표의 접선 방향을 따른다.
+    const 화살표시간 = 0.11;
+    const dx = 점.vx * (오른쪽 - 왼쪽) / 축.거리.최대 * 화살표시간;
+    const dy = -점.vy * (바닥 - 위) / 물리.낙하높이 * 화살표시간;
+    화살표(붓, 좌표(점), dx, dy, 모래색);
+    화살표(붓, 낙하좌표(점), 0, dy, 하늘색);
+  }
+
+  function 대포그리기(붓, 너비, 높이, 점, 지나온점) {
+    const 중심 = [너비 / 2, 높이 / 2 + 2];
+    const 배율 = Math.min(너비 - 38, 높이 - 60) / (2 * 물리.궤도최대반지름);
+    const 좌표 = ({ x, y }) => [중심[0] + x * 배율, 중심[1] - y * 배율];
+    const 반지름 = 물리.지구반지름 * 배율;
+    const 출발 = 좌표(기록[0]);
+    표식(붓, 중심, 반지름, '#304b69');
+    for (const 고도 of 축.고도.눈금.slice(1)) {
+      붓.setLineDash([2, 5]);
+      표식(붓, 중심, (물리.지구반지름 + 고도) * 배율, '#4d6280', false, true);
+    }
+    붓.setLineDash([]);
+    선(붓, [[중심[0] - 반지름, 중심[1]], [중심[0] + 반지름, 중심[1]]], 눈금색, 1, [4, 5]);
+    선(붓, [[중심[0], 중심[1] + 반지름], 출발], 눈금색, 1, [4, 5]);
+    표식(붓, 중심, 반지름, 하늘색, false, true);
+    붓.beginPath();
+    붓.moveTo(출발[0] - 15, 중심[1] - 반지름 + 2);
+    붓.lineTo(...출발);
+    붓.lineTo(출발[0] + 15, 중심[1] - 반지름 + 2);
+    붓.closePath();
+    붓.fillStyle = '#ad8c76';
+    붓.fill();
+    선(붓, [[출발[0] - 3, 출발[1]], [출발[0] + 13, 출발[1]]], '#dce9f5', 4);
+    붓.fillStyle = '#dce9f5';
+    붓.textAlign = 'right';
+    붓.fillText('산꼭대기', 출발[0] - 13, 출발[1] - 7);
+    붓.textAlign = 'center';
+    붓.fillText('지구', 중심[0], 중심[1] + 22);
+    표식(붓, 중심, 2, 하늘색);
+
+    // 한 프레임에 그리는 선분 수를 줄이되 마지막 위치는 그대로 표시한다.
+    const 궤적 = 지나온점.filter((_, 번호) => 번호 % 8 === 0).map(좌표);
+    const 위치 = 좌표(점);
+    궤적.push(위치);
+    선(붓, 궤적, 모래색, 2);
+    for (const 표본 of 잔상) {
+      if (표본.시간 > 점.시간) break;
+      표식(붓, 좌표(표본), 3, 모래색, false, true);
+    }
+    표식(붓, 위치, 5, 모래색);
+    화살표(붓, 위치, 점.vx * 4, -점.vy * 4, 모래색);
+    const [ax, ay] = 물리.중력성분(점.x, 점.y);
+    화살표(붓, 위치, ax * 2900, -ay * 2900, 하늘색);
+    붓.textAlign = 'left';
+    붓.fillStyle = 모래색;
+    붓.fillText('→ 속도', 13, 21);
+    붓.fillStyle = 하늘색;
+    붓.fillText('→ 중력 가속도', 13, 39);
+    const 눈금 = 축.고도.눈금[1];
+    const 자길이 = 눈금 * 배율;
+    선(붓, [[14, 높이 - 16], [14, 높이 - 11], [14 + 자길이, 높이 - 11], [14 + 자길이, 높이 - 16]], 하늘색);
+    붓.fillText(눈금 + ' km', 14, 높이 - 21);
+  }
+
+  function 그리기() {
+    const { 붓, 너비, 높이 } = 캔버스준비(장면);
+    붓.font = '600 12px ' + getComputedStyle(장면).fontFamily;
+    const 끝 = 기록.at(-1);
+    const 간격 = 대포 ? 물리.대포간격 : 물리.낙하간격;
+    const 번호 = 시간 >= 끝.시간 ? 기록.length - 1 : Math.floor(시간 / 간격);
+    const 점 = 기록[번호];
+    const 지나온점 = 기록.slice(0, 번호 + 1);
+    const 장면그리기 = 대포 ? 대포그리기 : 낙하그리기;
+    장면그리기(붓, 너비, 높이, 점, 지나온점);
+
+    const 변환 = (상태) => 대포
+      ? [물리.분으로(상태.시간), Math.max(0, 물리.고도(상태))]
+      : [상태.시간, 상태.y];
+    const 계열 = [{ 점들: 지나온점.map(변환), 표시점: [변환(점)], 색: '#a74629' }];
+    if (!대포) {
+      계열.push({ 점들: 낙하공.slice(0, 번호 + 1).map(변환),
+        표시점: [변환(낙하공[번호])], 색: '#285f82', 점선: true });
+    }
+    그래프그리기(그래프, { 가로: 대포 ? 축.분 : 축.초, 세로: 대포 ? 축.고도 : 축.미터, 계열 });
+    요소('시간').textContent = 대포 ? 수(물리.분으로(점.시간), 1) + ' min' : 수(점.시간) + ' s';
+    요소('높이').textContent = 수(변환(점)[1], 대포 ? 1 : 2) + (대포 ? ' km' : ' m');
+  }
+
+  function 준비(예측지우기 = false) {
+    cancelAnimationFrame(틀);
+    시작 = null;
+    시간 = 0;
+    속력 = 속력입력.valueAsNumber;
+    요소('속력표시').textContent = 수(속력, 대포 ? 2 : 0) + (대포 ? ' km/s' : ' m/s');
+    if (예측지우기) 예측입력.value = '';
+    속력입력.disabled = 예측입력.disabled = 요소('실행').disabled = false;
+    요소('예측내용').textContent = 요소('결과내용').textContent = '—';
+    if (대포) {
+      const 측정 = 물리.대포기록(속력);
+      기록 = 측정.점들;
+      결과 = 측정.결과;
+      잔상 = 기록.filter((점) => 점.시간 > 0 && 점.시간 % 물리.대포잔상간격 === 0);
+    } else {
+      기록 = 물리.낙하기록(속력);
+      낙하공 = 물리.낙하기록(0);
+      잔상 = [];
+      for (let 시각 = 물리.낙하잔상간격; 시각 < 물리.낙하시간(); 시각 += 물리.낙하잔상간격) {
+        잔상.push(물리.낙하상태(시각, 속력));
+      }
+    }
+    그리기();
+  }
+
+  function 움직이기(시각) {
+    시작 ??= 시각;
+    const 끝 = 기록.at(-1);
+    시간 = 끝.시간 * Math.min(1, (시각 - 시작) / (대포 ? 6500 : 3000));
+    그리기();
+    if (시간 < 끝.시간) {
+      틀 = requestAnimationFrame(움직이기);
+      return;
+    }
+    const 관찰 = 대포
+      ? (결과 === '완주' ? '지표에 닿지 않고 한 바퀴 돌았어요.' : '지표에 닿았어요.') +
+        ' (' + 수(물리.분으로(끝.시간), 1) + ' min)'
+      : '두 공 모두 ' + 수(끝.시간) + ' s에 땅에 닿았어요.';
+    요소('예측내용').textContent = 예측;
+    요소('결과내용').textContent = 관찰;
+    속력입력.disabled = 예측입력.disabled = 요소('실행').disabled = false;
+  }
+
+  function 단계열기(대포단계) {
+    대포 = 대포단계;
+    단추들.forEach((단추, 순서) => 단추.setAttribute('aria-pressed', (순서 === 1) === 대포));
+    const 범위 = 대포 ? 물리.대포범위 : 물리.낙하범위;
+    속력입력.min = 범위.최소;
+    속력입력.max = 범위.최대;
+    속력입력.step = 범위.간격;
+    속력입력.value = 범위.기본;
+    요소('질문').textContent = 대포
+      ? '이 속력으로 쏘면 포탄이 땅에 닿기 전에 지구를 한 바퀴 돌까요?'
+      : '같은 높이에서 함께 출발하면 어느 공이 먼저 땅에 닿을까요?';
+    const 선택지 = 대포 ? ['지표에 닿아요', '지구를 한 바퀴 돌아요']
+      : ['놓은 공이 먼저 닿아요', '던진 공이 먼저 닿아요', '두 공이 동시에 닿아요'];
+    const 안내 = new Option('골라 보세요', '', true, true);
+    안내.disabled = true;
+    예측입력.replaceChildren(안내, ...선택지.map((말) => new Option(말, 말)));
+    요소('높이이름').textContent = 대포 ? '고도' : '높이';
+    요소('장면설명').textContent = 대포
+      ? '산 높이 ' + 물리.산높이 + ' km · ' + 물리.분으로(물리.대포잔상간격) + ' min마다 포탄의 잔상을 남겨요.'
+      : '같은 높이에서 출발 · ' + 물리.낙하잔상간격 + ' s마다 잔상을 남겨요. 가로선은 같은 높이를 이어요.';
+    요소('그래프제목').textContent = 대포 ? '고도–시간' : '높이–시간';
+    요소('범례').textContent = 대포 ? '● 포탄의 고도 · 지표가 기준이에요.' : '● 실선: 던진 공 · ■ 점선: 놓은 공';
+    장면.setAttribute('aria-label', 대포 ? '둥근 지구와 산꼭대기에서 쏜 포탄의 경로' : '던진 공과 놓은 공의 같은 시간 간격 잔상');
+    그래프.setAttribute('aria-label', 대포 ? '시간(분)에 따른 고도(킬로미터)' : '시간(초)에 따른 두 공의 높이(미터)');
+    준비(true);
+  }
+
+  요소('실행폼').addEventListener('submit', (사건) => {
+    사건.preventDefault();
+    준비();
+    예측 = 예측입력.value;
+    속력입력.disabled = 예측입력.disabled = 요소('실행').disabled = true;
+    요소('예측내용').textContent = 예측;
+    요소('결과내용').textContent = '관찰 중이에요.';
+    틀 = requestAnimationFrame(움직이기);
+  });
+  요소('초기화').addEventListener('click', () => 준비(true));
+  속력입력.addEventListener('input', () => 준비(true));
+  단추들.forEach((단추, 번호) => 단추.addEventListener('click', () => 단계열기(번호 === 1)));
+  new ResizeObserver(그리기).observe(장면);
+
+  요소('가정').textContent = 물리.가정;
+  요소('상수').textContent = 'g = ' + 물리.중력 + ' m/s², 지구 반지름 = ' + 물리.지구반지름 +
+    ' km, GM = ' + 물리.지구중력계수 + ' km³/s²';
+  const 교사 = new URLSearchParams(location.search).has('교사');
+  요소('교사').hidden = !교사;
+  요소('교사').open = 교사;
+  요소('교육과정').textContent = '[' + 물리.교육과정 + '] 중력장 내 운동 · 고1 통합과학, 고2 물리학 심화';
+  const { 접선속력, 완주최소, 착지거리최소, 착지거리최대 } = 물리.교사수치();
+  요소('낙하정답').textContent = 물리.낙하높이 + ' m에서 두 공은 약 ' + 수(물리.낙하시간()) +
+    ' s에 동시에 착지해요. 던진 공의 착지 거리는 조작 범위에서 약 ' +
+    수(착지거리최소, 1) + '~' + 수(착지거리최대, 1) + ' m예요.';
+  요소('대포정답').textContent = '이 모형의 지표 접선 속력은 약 ' + 수(접선속력, 3) +
+    ' km/s예요. 조작 범위에서 ' + 수(완주최소) + '~' + 수(물리.대포범위.최대) +
+    ' km/s는 한 바퀴 돌고, 그보다 느리면 지표에 닿아요. 원 궤도 속력은 약 ' +
+    수(물리.원궤도속력()) + ' km/s이고 주기는 약 ' + 수(물리.분으로(물리.원궤도주기()), 1) + ' min이에요.';
+  단계열기(false);
+})();
+
+</script>
+</body>
+</html>
